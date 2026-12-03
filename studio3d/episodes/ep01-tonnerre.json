@@ -1,0 +1,151 @@
+{
+  "id": "ep01-tonnerre",
+  "account": "Histoires d'écurie",
+  "title": "Le cheval que personne ne voulait",
+  "label": "Histoire d'écurie #1 · fiction",
+  "scenes": [
+    {
+      "id": "hook",
+      "dur": 1.88,
+      "look": "night",
+      "anim": "idle",
+      "cam": "push",
+      "caption": "Personne ne voulait de lui.",
+      "voice": "Personne ne voulait de lui.",
+      "wordTimes": [
+        0.08,
+        0.64,
+        0.8,
+        1.08,
+        1.16
+      ]
+    },
+    {
+      "id": "intro",
+      "dur": 5.84,
+      "look": "grey",
+      "anim": "idle",
+      "cam": "orbit",
+      "caption": "Tonnerre, 9 ans.\nRétif. Maigre. Oublié au fond du pré.",
+      "voice": "Tonnerre, neuf ans. Rétif, maigre, oublié au fond du pré.",
+      "wordTimes": [
+        0.12,
+        1.16,
+        1.52,
+        2.28,
+        3.16,
+        3.96,
+        4.44,
+        4.56,
+        4.76,
+        4.96
+      ]
+    },
+    {
+      "id": "lea",
+      "dur": 2.72,
+      "look": "dawn",
+      "anim": "walk",
+      "cam": "side",
+      "caption": "Jusqu'au jour où Léa a décidé\nde tout noter.",
+      "voice": "Jusqu'au jour où Léa a décidé de tout noter.",
+      "wordTimes": [
+        0.12,
+        0.44,
+        0.64,
+        0.76,
+        1.12,
+        1.24,
+        1.64,
+        1.84,
+        1.96
+      ]
+    },
+    {
+      "id": "habits",
+      "dur": 3.52,
+      "look": "day",
+      "anim": "trot",
+      "cam": "track",
+      "caption": "Chaque séance.\nChaque soin.\nChaque petit progrès.",
+      "voice": "Chaque séance. Chaque soin. Chaque petit progrès.",
+      "wordTimes": [
+        0.12,
+        0.36,
+        1.16,
+        1.4,
+        2.2,
+        2.52,
+        2.8
+      ]
+    },
+    {
+      "id": "later",
+      "dur": 3.04,
+      "look": "golden",
+      "anim": "jump",
+      "cam": "low",
+      "caption": "Six mois plus tard…\npremier concours. Sans faute.",
+      "voice": "Six mois plus tard, premier concours. Sans faute.",
+      "wordTimes": [
+        0.12,
+        0.24,
+        0.44,
+        0.627,
+        1.08,
+        1.4,
+        2.24,
+        2.4
+      ]
+    },
+    {
+      "id": "moral",
+      "dur": 2.56,
+      "look": "golden",
+      "anim": "gallop",
+      "cam": "wide",
+      "caption": "Les grands changements commencent\npar de petites habitudes.",
+      "voice": "Les grands changements commencent par de petites habitudes.",
+      "wordTimes": [
+        0.12,
+        0.24,
+        0.44,
+        0.92,
+        1.2,
+        1.32,
+        1.48,
+        1.8
+      ]
+    },
+    {
+      "id": "cta",
+      "dur": 5.2,
+      "look": "brand",
+      "anim": "idle",
+      "cam": "still",
+      "caption": "Léa notait tout dans Horsetrack.",
+      "voice": "Léa notait tout dans Horsetrack. Gratuit sur l'App Store, lien en bio.",
+      "wordTimes": [
+        0.12,
+        0.84,
+        1.92,
+        2.38,
+        3.28
+      ]
+    }
+  ],
+  "post": {
+    "caption": "Personne ne voulait de Tonnerre. Léa, si. 🐴\nUne histoire d'écurie (fiction) sur le pouvoir des petites habitudes.\n\nTu notes tout pour ton cheval, toi ? Horsetrack est gratuit sur l'App Store — lien en bio.",
+    "hashtags": [
+      "#equitation",
+      "#cheval",
+      "#cavaliere",
+      "#histoiredecurie",
+      "#horsetrack",
+      "#ecurie",
+      "#concourscomplet",
+      "#cso",
+      "#amourdecheval"
+    ]
+  }
+}

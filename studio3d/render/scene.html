@@ -1,0 +1,270 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IDB;src:url('fonts/InterDisplay-Bold.otf');}
+@font-face{font-family:IDX;src:url('fonts/InterDisplay-ExtraBold.otf');}
+@font-face{font-family:IDM;src:url('fonts/InterDisplay-Medium.otf');}
+html,body{margin:0;background:#000;overflow:hidden}
+canvas{display:block}
+</style>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const W = 1080, H = 1920;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const out = document.createElement('canvas'); out.width = W; out.height = H;
+const ctx = out.getContext('2d');
+document.body.appendChild(out);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, W / H, 0.1, 400);
+
+// Sky dome with vertical gradient
+const skyMat = new THREE.ShaderMaterial({
+  side: THREE.BackSide, depthWrite: false,
+  uniforms: { top: { value: new THREE.Color() }, bottom: { value: new THREE.Color() } },
+  vertexShader: `varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `uniform vec3 top; uniform vec3 bottom; varying vec3 vP; void main(){ float h = clamp(vP.y*1.6+0.15,0.,1.); gl_FragColor = vec4(mix(bottom, top, pow(h,0.8)),1.); }`
+});
+const sky = new THREE.Mesh(new THREE.SphereGeometry(200, 32, 16), skyMat);
+scene.add(sky);
+
+const ground = new THREE.Mesh(new THREE.CircleGeometry(160, 64), new THREE.MeshStandardMaterial({ color: 0x5a7a3a, roughness: 1 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+// grass tufts (instanced) for texture & parallax
+const tuftGeo = new THREE.ConeGeometry(0.025, 0.14, 3);
+const tuftMat = new THREE.MeshStandardMaterial({ color: 0x4d6b2f, roughness: 1 });
+const TUFTS = 4000;
+const tufts = new THREE.InstancedMesh(tuftGeo, tuftMat, TUFTS);
+{ const m = new THREE.Matrix4(); let s = 7;
+  const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < TUFTS; i++) {
+    const r = 2 + rnd() * 40, a = rnd() * Math.PI * 2, sc = 0.6 + rnd() * 1.2;
+    if (Math.sin(a) * r > 2.5 && Math.sin(a) * r < 9) { m.makeScale(0,0,0); tufts.setMatrixAt(i, m); continue; }
+    m.compose(new THREE.Vector3(Math.cos(a) * r, 0.1 * sc, Math.sin(a) * r), new THREE.Quaternion(), new THREE.Vector3(sc, sc, sc));
+    tufts.setMatrixAt(i, m);
+  } }
+scene.add(tufts);
+
+// fence posts in the distance (paddock)
+const fence = new THREE.Group();
+const wood = new THREE.MeshStandardMaterial({ color: 0x6b4a2b, roughness: 0.9 });
+for (let i = 0; i < 28; i++) {
+  const a = i / 28 * Math.PI * 2, r = 14;
+  const p = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.2, 0.12), wood);
+  p.position.set(Math.cos(a) * r, 0.6, Math.sin(a) * r); p.castShadow = true; fence.add(p);
+  const a2 = (i + 1) / 28 * Math.PI * 2;
+  const x1 = Math.cos(a) * r, z1 = Math.sin(a) * r, x2 = Math.cos(a2) * r, z2 = Math.sin(a2) * r;
+  const len = Math.hypot(x2 - x1, z2 - z1);
+  for (const y of [0.55, 1.0]) {
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(len, 0.07, 0.05), wood);
+    rail.position.set((x1 + x2) / 2, y, (z1 + z2) / 2); rail.rotation.y = -Math.atan2(z2 - z1, x2 - x1); fence.add(rail);
+  }
+}
+scene.add(fence);
+
+// show jump obstacle (vertical)
+const jump = new THREE.Group();
+const white = new THREE.MeshStandardMaterial({ color: 0xf2efe6, roughness: 0.6 });
+const red = new THREE.MeshStandardMaterial({ color: 0xc23b2e, roughness: 0.6 });
+for (const x of [-1.3, 1.3]) { const s = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.5, 0.16), white); s.position.set(x, 0.75, 0); s.castShadow = true; jump.add(s); }
+for (let k = 0; k < 2; k++) {
+  const bar = new THREE.Group();
+  for (let j = 0; j < 6; j++) { const seg = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.6 / 6, 10), j % 2 ? red : white); seg.rotation.z = Math.PI / 2; seg.position.x = -1.3 + 2.6 / 12 + j * 2.6 / 6; seg.castShadow = true; bar.add(seg); }
+  bar.position.y = k ? 1.05 : 0.6; jump.add(bar);
+}
+jump.rotation.y = Math.PI / 2;
+scene.add(jump);
+
+// floating particles (dust / fireflies)
+const PN = 500; const pGeo = new THREE.BufferGeometry(); const pPos = new Float32Array(PN * 3);
+{ let s = 3; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < PN; i++) { pPos[i*3] = (rnd()-0.5)*20; pPos[i*3+1] = rnd()*5; pPos[i*3+2] = (rnd()-0.5)*20; } }
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+const pMat = new THREE.PointsMaterial({ size: 0.03, color: 0xffe9a8, transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending });
+const particles = new THREE.Points(pGeo, pMat); scene.add(particles);
+
+const hemi = new THREE.HemisphereLight(0xffffff, 0x445522, 1); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffffff, 2);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 60 });
+scene.add(sun); scene.add(sun.target);
+
+const LOOKS = {
+  night:  { top: 0x0b1230, bottom: 0x2b3866, fog: 0x1a2445, ground: 0x24341f, hemi: [0x8899dd, 0x101018, 0.9], sun: [0xa9bcff, 2.6], sunPos: [-4, 6, 6], exposure: 1.25, particles: [0xbfd0ff, 0.55], horse: 0x6a5a50 },
+  grey:   { top: 0x8a9099, bottom: 0xb7b9b8, fog: 0xa8aaa9, ground: 0x5f6b55, hemi: [0xcfd4da, 0x404536, 0.9], sun: [0xe8ecf0, 0.6], sunPos: [3, 10, 4], exposure: 0.85, particles: [0xffffff, 0.15], horse: 0x7d6656 },
+  dawn:   { top: 0x3b4f8a, bottom: 0xf3a46b, fog: 0xe8a77c, ground: 0x5d6e3a, hemi: [0xffd2b0, 0x3a3a2a, 0.7], sun: [0xffb070, 2.2], sunPos: [-10, 3, -6], exposure: 1.0, particles: [0xffd59a, 0.6], horse: 0x6b4a33 },
+  day:    { top: 0x4f8fd8, bottom: 0xcfe6f5, fog: 0xcfe2ee, ground: 0x6a8f3f, hemi: [0xffffff, 0x4a6030, 1.0], sun: [0xfff6e6, 2.6], sunPos: [6, 12, 5], exposure: 1.0, particles: [0xffffff, 0.2], horse: 0x7a5236 },
+  golden: { top: 0x5a6fae, bottom: 0xffc27a, fog: 0xf5c08a, ground: 0x7a8a3c, hemi: [0xffe0b0, 0x4a4028, 0.8], sun: [0xffb060, 3.0], sunPos: [-8, 4, 6], exposure: 1.05, particles: [0xffe39a, 0.8], horse: 0x7a5236 },
+  brand:  { top: 0x10241c, bottom: 0x1f3d2f, fog: 0x1a3328, ground: 0x18301f, hemi: [0xf6efe0, 0x0e1a12, 0.8], sun: [0xffe2b8, 2.0], sunPos: [-5, 7, 6], exposure: 1.0, particles: [0xf4d58d, 0.6], horse: 0x7a5236 }
+};
+
+let horse, mixer, action;
+const horseMat = new THREE.MeshStandardMaterial({ color: 0x7a5236, roughness: 0.55, metalness: 0.05, flatShading: true });
+const gltf = await new GLTFLoader().loadAsync('../assets/Horse.glb');
+const mesh = gltf.scene.children[0];
+mesh.traverse(o => { if (o.isMesh) { o.material = horseMat; o.castShadow = true; } });
+{ const box = new THREE.Box3().setFromObject(mesh); const s = 1.7 / (box.max.y - box.min.y);
+  mesh.scale.multiplyScalar(s); const b2 = new THREE.Box3().setFromObject(mesh);
+  mesh.position.y -= b2.min.y; mesh.position.x -= (b2.min.x + b2.max.x) / 2; mesh.position.z -= (b2.min.z + b2.max.z) / 2;
+  window.HBOX = [b2.min.toArray(), b2.max.toArray()]; }
+horse = new THREE.Group(); horse.add(mesh); scene.add(horse);
+mixer = new THREE.AnimationMixer(mesh);
+const clip = gltf.animations[0];
+action = mixer.clipAction(clip); action.play();
+
+const ease = t => t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2)/2;
+const lerp = (a, b, t) => a + (b - a) * t;
+
+function applyLook(name) {
+  const L = LOOKS[name];
+  skyMat.uniforms.top.value.set(L.top); skyMat.uniforms.bottom.value.set(L.bottom);
+  scene.fog = new THREE.Fog(L.fog, 12, 70);
+  ground.material.color.set(L.ground); tuftMat.color.set(L.ground).multiplyScalar(0.85);
+  hemi.color.set(L.hemi[0]); hemi.groundColor.set(L.hemi[1]); hemi.intensity = L.hemi[2];
+  sun.color.set(L.sun[0]); sun.intensity = L.sun[1];
+  renderer.toneMappingExposure = L.exposure;
+  pMat.color.set(L.particles[0]); pMat.opacity = L.particles[1];
+  horseMat.color.set(L.horse);
+  return L;
+}
+
+// ---------- 2D overlay ----------
+function wrapLines(text) { return text.split('\n'); }
+function drawCaption(text, t, dur, look, wt) {
+  const lines = wrapLines(text);
+  const words = text.replace(/\n/g, ' \n ').split(' ').filter(Boolean);
+  const total = words.filter(w => w !== '\n').length;
+  // reveal words over first 55% of the scene
+  const appear = j => wt ? Math.max(0, wt[j] - 0.06) : (j / total) * dur * 0.55;
+  let shown = 0; for (let j = 0; j < total; j++) if (t >= appear(j) || j === 0) shown = j + 1;
+  let size = text.length < 32 ? 104 : 84; ctx.font = `${size}px IDX`;
+  const maxW = W * 0.86;
+  for (const l of lines) while (ctx.measureText(l).width > maxW && size > 48) { size -= 2; ctx.font = `${size}px IDX`; }
+  const lh = size * 1.18; const y0 = H * 0.70 - (lines.length - 1) * lh / 2;
+  let idx = 0;
+  lines.forEach((l, li) => {
+    const ws = l.split(' ');
+    const lw = ctx.measureText(l).width; let x = (W - lw) / 2; const y = y0 + li * lh;
+    ws.forEach(w => {
+      const ww = ctx.measureText(w + ' ').width;
+      if (idx < shown) {
+        const age = idx === 0 && appear(0) < 0.1 ? 1 : (t - appear(idx));
+        const k = Math.min(1, Math.max(0, age / 0.18));
+        ctx.save(); ctx.globalAlpha = k;
+        ctx.translate(0, (1 - ease(k)) * 22);
+        ctx.lineWidth = 14; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(0,0,0,0.85)';
+        ctx.strokeText(w, x, y);
+        ctx.fillStyle = (idx === shown - 1 && t < appear(idx) + 0.5) ? '#ffd76a' : '#ffffff';
+        ctx.fillText(w, x, y); ctx.restore();
+      }
+      x += ww; idx++;
+    });
+  });
+}
+
+function drawBrand(t, dur) {
+  const k = ease(Math.min(1, t / 0.8));
+  ctx.save(); ctx.globalAlpha = k;
+  ctx.fillStyle = 'rgba(10,26,19,0.55)'; ctx.fillRect(0, H * 0.53, W, H * 0.47);
+  ctx.textAlign = 'center'; ctx.fillStyle = '#f6efe0';
+  ctx.font = '132px IDX'; ctx.fillText('Horsetrack', W / 2, H * 0.64);
+  ctx.font = '50px IDM'; ctx.fillStyle = '#e9d9b4';
+  ctx.fillText('Toute votre vie équestre.', W / 2, H * 0.695);
+  ctx.fillText('Au même endroit.', W / 2, H * 0.727);
+  const k2 = ease(Math.min(1, Math.max(0, (t - 1.2) / 0.6)));
+  ctx.globalAlpha = k2;
+  const bw = 640, bh = 120, bx = (W - bw) / 2, by = H * 0.775;
+  ctx.fillStyle = '#f4d58d'; ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 60); ctx.fill();
+  ctx.fillStyle = '#10241c'; ctx.font = '50px IDB'; ctx.fillText("Gratuit sur l'App Store", W / 2, by + 76);
+  ctx.fillStyle = '#f6efe0'; ctx.font = '44px IDM'; ctx.fillText('Lien en bio', W / 2, by + bh + 80);
+  ctx.restore(); ctx.textAlign = 'left';
+}
+
+function drawChrome(label, gt, total) {
+  ctx.font = '38px IDB'; ctx.textAlign = 'center';
+  ctx.fillStyle = 'rgba(0,0,0,0.35)'; const w = ctx.measureText(label).width + 56;
+  ctx.beginPath(); ctx.roundRect((W - w) / 2, 150, w, 70, 35); ctx.fill();
+  ctx.fillStyle = '#ffffff'; ctx.fillText(label, W / 2, 198); ctx.textAlign = 'left';
+  ctx.fillStyle = 'rgba(255,255,255,0.25)'; ctx.fillRect(0, H - 10, W, 10);
+  ctx.fillStyle = '#ffd76a'; ctx.fillRect(0, H - 10, W * Math.min(1, gt / total), 10);
+}
+
+// ---------- per-frame ----------
+window.renderFrame = (sc, t, opts) => {
+  const { dur, look, anim, cam, caption } = sc;
+  applyLook(look);
+  const u = t / dur;
+  // horse motion
+  const speeds = { idle: 0.12, walk: 0.35, trot: 0.6, gallop: 1.0, jump: 1.0 };
+  const sp = speeds[anim];
+  const animT = (t * sp) % window.CLIP_DUR;
+  mixer.setTime(animT);
+  const travel = { idle: 0, walk: 1.2, trot: 2.6, gallop: 6, jump: 6 }[anim];
+  let hx = 0, hy = 0;
+  jump.visible = anim === 'jump';
+  if (anim === 'jump') {
+    hx = lerp(-5.5, 3.5, u); // obstacle at x=0
+    const j = (hx + 1.8) / 3.6; // jump from -1.8 to 1.8
+    if (j > 0 && j < 1) hy = Math.sin(j * Math.PI) * 1.15;
+  } else hx = (u - 0.5) * travel * dur * 0.25;
+  horse.position.set(hx, hy, 0);
+  horse.rotation.set(anim === 'jump' && hy > 0 ? -Math.cos(((hx + 1.8) / 3.6) * Math.PI) * 0.25 : 0, Math.PI / 2, 0);
+  if (anim === 'jump') horse.rotation.set(0, Math.PI / 2, 0), horse.rotateX(0);
+  // pitch for jump arc (rotate around z because horse faces +x)
+  horse.rotation.z = 0;
+  if (anim === 'jump' && hy > 0) horse.rotation.z = Math.cos(((hx + 1.8) / 3.6) * Math.PI) * 0.28;
+  if (anim === 'idle' && look !== 'brand') horse.rotation.y = Math.PI / 2 - 0.5;
+  fence.visible = look !== 'brand';
+  // camera
+  const target = new THREE.Vector3(hx, 1.0 + hy * 0.5, 0);
+  const e = ease(u);
+  switch (cam) {
+    case 'push':  camera.position.set(lerp(3.2, 2.2, e), 1.4, lerp(7.5, 5.0, e)); target.set(0, 1.1, 0); break;
+    case 'orbit': { const a = lerp(0.9, 1.9, e); camera.position.set(Math.cos(a) * 6.5, 1.6, Math.sin(a) * 6.5); target.set(0, 1.0, 0); break; }
+    case 'side':  camera.position.set(hx - 1.5, 1.3, 6.5); break;
+    case 'track': camera.position.set(hx + 2.5, 1.1, 5.2); break;
+    case 'low':   camera.position.set(4.2, 0.5, 6.0); target.set(hx * 0.85, 1.0 + hy * 0.6, 0); break;
+    case 'wide':  camera.position.set(hx - 4 + e * 2, 2.6, 10); break;
+    case 'still': camera.position.set(2.6, 1.6, 6.2); target.set(0, 1.6, 0); horse.rotation.y = Math.PI / 2 - 0.6 + Math.sin(t * 0.6) * 0.04; break;
+  }
+  camera.position.y += Math.sin(t * 1.7) * 0.02;
+  camera.lookAt(target);
+  sun.position.set(...LOOKS[look].sunPos).add(new THREE.Vector3(hx, 0, 0)); sun.target.position.set(hx, 0, 0);
+  // particles drift
+  particles.rotation.y = t * 0.05; particles.position.y = Math.sin(t * 0.5) * 0.1;
+  renderer.render(scene, camera);
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.drawImage(renderer.domElement, 0, 0);
+  // vignette
+  const g = ctx.createRadialGradient(W/2, H/2, W*0.3, W/2, H/2, H*0.7);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.55)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const bottomShade = ctx.createLinearGradient(0, H*0.55, 0, H);
+  bottomShade.addColorStop(0, 'rgba(0,0,0,0)'); bottomShade.addColorStop(1, 'rgba(0,0,0,0.5)');
+  ctx.fillStyle = bottomShade; ctx.fillRect(0, H*0.55, W, H*0.45);
+  if (look === 'brand') { drawBrand(t, dur); ctx.save(); ctx.translate(0, -H*0.33); drawCaption(caption, t, dur, look, sc.wordTimes); ctx.restore(); }
+  else drawCaption(caption, t, dur, look, sc.wordTimes);
+  drawChrome(opts.label, opts.gt, opts.total);
+  // fade in from black at scene start
+  const fin = opts.first ? 0 : Math.max(0, 1 - t / 0.15) * 0.8; if (fin > 0) { ctx.fillStyle = `rgba(0,0,0,${fin})`; ctx.fillRect(0, 0, W, H); }
+  if (opts.last) { const fo = Math.max(0, (t - (dur - 0.4)) / 0.4); ctx.fillStyle = `rgba(0,0,0,${fo})`; ctx.fillRect(0, 0, W, H); }
+  return out.toDataURL('image/jpeg', 0.92);
+};
+window.CLIP_DUR = clip.duration;
+await document.fonts.load('84px IDX'); await document.fonts.load('50px IDB'); await document.fonts.load('50px IDM');
+window.READY = true;
+</script>
+</body></html>
