@@ -1,7 +1,7 @@
-"""Génère la voix off (ElevenLabs, voix Marion) + minutage par mot pour chaque épisode En carrière.
+"""Génère la voix off (ElevenLabs, voix Camille) + minutage par mot pour chaque épisode En carrière.
 Usage : python3 scripts/carriere_voix.py <episode> [...]  → modeles/carriere/<ep>.mp3 et <ep>_timing.json"""
 import sys, json, base64, os, urllib.request
-VOICE = "Pipj99NMS7t8dQEzyxgB"  # Marion F. (enregistrée dans le compte)
+VOICE = "Da9VfudgKUvFOKayCiue"  # Camille - Content Creator (choix de la fondatrice, 13/12)
 D = os.path.join(os.path.dirname(__file__), "..", "modeles", "carriere")
 eps = json.load(open(os.path.join(D, "episodes.json")))
 for ep in sys.argv[1:]:

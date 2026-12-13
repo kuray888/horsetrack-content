@@ -41,7 +41,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family
 <div class="abs" id="next"><div></div></div>
 <script>
 const EP=new URLSearchParams(location.search).get('ep')||'cercle';
-const TEMPO=1.06;
+const TEMPO=1.0;
 function J(u){const x=new XMLHttpRequest();x.open('GET',u,false);x.send();return JSON.parse(x.responseText);}
 const CFG=J('episodes.json')[EP], TIM=J(EP+'_timing.json');
 const WORDS=TIM.words.map(w=>({w:w.w,s:w.s/TEMPO,e:w.e/TEMPO,sc:w.sc}));
