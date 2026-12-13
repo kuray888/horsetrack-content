@@ -6,30 +6,30 @@
    {
     "k": "hook",
     "text": "Ton cercle ressemble à un œuf ? Regarde ses traces.",
-    "tag": "[curious]"
+    "tag": "[excited]"
    },
    {
     "k": "tease",
     "text": "La troisième erreur, presque tout le monde la fait.",
-    "tag": "[mischievously]"
+    "tag": "[excited]"
    },
    {
     "k": "err",
     "n": 1,
     "text": "Ton cercle part en œuf.",
-    "tag": "[sighs]"
+    "tag": "[serious]"
    },
    {
     "k": "fix",
     "n": 1,
     "text": "Fixe quatre points : A, les deux grands côtés, et X.",
-    "tag": "[confident]"
+    "tag": "[warmly]"
    },
    {
     "k": "err",
     "n": 2,
     "text": "Il rétrécit à chaque tour.",
-    "tag": "[surprised]"
+    "tag": "[serious]"
    },
    {
     "k": "fix",
@@ -41,13 +41,13 @@
     "k": "err",
     "n": 3,
     "text": "Tu longes la piste trop longtemps, ton cercle devient un D.",
-    "tag": "[playfully exasperated]"
+    "tag": "[serious]"
    },
    {
     "k": "fix",
     "n": 3,
     "text": "Regarde déjà le point suivant.",
-    "tag": "[excited]"
+    "tag": "[warmly]"
    }
   ]
  },
@@ -58,30 +58,30 @@
    {
     "k": "hook",
     "text": "Ta diagonale finit en banane ? Regarde ses traces.",
-    "tag": "[amused]"
+    "tag": "[excited]"
    },
    {
     "k": "tease",
     "text": "La troisième erreur, tout le monde la fait.",
-    "tag": "[mischievously]"
+    "tag": "[excited]"
    },
    {
     "k": "err",
     "n": 1,
     "text": "Tu coupes le coin avant H.",
-    "tag": "[sighs]"
+    "tag": "[serious]"
    },
    {
     "k": "fix",
     "n": 1,
     "text": "Va au fond du coin, et quitte la piste pile en H.",
-    "tag": "[confident]"
+    "tag": "[warmly]"
    },
    {
     "k": "err",
     "n": 2,
     "text": "Ton cheval dérive au milieu.",
-    "tag": "[surprised]"
+    "tag": "[serious]"
    },
    {
     "k": "fix",
@@ -93,13 +93,13 @@
     "k": "err",
     "n": 3,
     "text": "Tu arrives après F, en biais.",
-    "tag": "[playfully exasperated]"
+    "tag": "[serious]"
    },
    {
     "k": "fix",
     "n": 3,
     "text": "Touche la piste pile en F, et redresse-le avant le coin.",
-    "tag": "[excited]"
+    "tag": "[warmly]"
    }
   ]
  },
@@ -110,30 +110,30 @@
    {
     "k": "hook",
     "text": "Ta serpentine fait des zigzags ? Regarde ses traces.",
-    "tag": "[amused]"
+    "tag": "[excited]"
    },
    {
     "k": "tease",
     "text": "La troisième erreur, tout le monde la fait.",
-    "tag": "[mischievously]"
+    "tag": "[excited]"
    },
    {
     "k": "err",
     "n": 1,
     "text": "Tes boucles n'ont pas la même taille.",
-    "tag": "[sighs]"
+    "tag": "[serious]"
    },
    {
     "k": "fix",
     "n": 1,
     "text": "Partage la carrière en trois : une boucle par tiers.",
-    "tag": "[confident]"
+    "tag": "[warmly]"
    },
    {
     "k": "err",
     "n": 2,
     "text": "Elles ne touchent pas les grands côtés.",
-    "tag": "[surprised]"
+    "tag": "[serious]"
    },
    {
     "k": "fix",
@@ -145,13 +145,13 @@
     "k": "err",
     "n": 3,
     "text": "Tu traverses en biais.",
-    "tag": "[playfully exasperated]"
+    "tag": "[serious]"
    },
    {
     "k": "fix",
     "n": 3,
     "text": "Passe la ligne du milieu bien droit, et change de pli à ce moment-là.",
-    "tag": "[excited]"
+    "tag": "[warmly]"
    }
   ]
  },
@@ -162,48 +162,48 @@
    {
     "k": "hook",
     "text": "Ton cheval trotte de plus en plus vite au lieu de galoper ? Regarde ses traces.",
-    "tag": "[curious]"
+    "tag": "[excited]"
    },
    {
     "k": "tease",
     "text": "La troisième erreur, tout le monde la fait.",
-    "tag": "[mischievously]"
+    "tag": "[excited]"
    },
    {
     "k": "err",
     "n": 1,
     "text": "Tu demandes en pleine ligne droite.",
-    "tag": "[sighs]"
+    "tag": "[serious]"
    },
    {
     "k": "fix",
     "n": 1,
     "text": "Demande dans le coin : il est déjà incurvé.",
-    "tag": "[confident]"
+    "tag": "[warmly]"
    },
    {
     "k": "err",
     "n": 2,
     "text": "Il se précipite au trot.",
-    "tag": "[surprised]"
+    "tag": "[serious]"
    },
    {
     "k": "fix",
     "n": 2,
     "text": "Avant de demander, un demi-arrêt, et un trot calme.",
-    "tag": "[calmly]"
+    "tag": "[warmly]"
    },
    {
     "k": "err",
     "n": 3,
     "text": "Il retombe au trot après trois foulées.",
-    "tag": "[playfully exasperated]"
+    "tag": "[serious]"
    },
    {
     "k": "fix",
     "n": 3,
     "text": "Garde ta jambe, et regarde loin devant.",
-    "tag": "[excited]"
+    "tag": "[warmly]"
    }
   ]
  },
@@ -214,30 +214,30 @@
    {
     "k": "hook",
     "text": "Ton cheval arrive de travers sur la barre ? Regarde ses traces.",
-    "tag": "[curious]"
+    "tag": "[excited]"
    },
    {
     "k": "tease",
     "text": "La troisième erreur, tout le monde la fait.",
-    "tag": "[mischievously]"
+    "tag": "[excited]"
    },
    {
     "k": "err",
     "n": 1,
     "text": "Ton virage est trop court.",
-    "tag": "[sighs]"
+    "tag": "[serious]"
    },
    {
     "k": "fix",
     "n": 1,
     "text": "Tourne plus large : trois foulées droites avant la barre.",
-    "tag": "[confident]"
+    "tag": "[warmly]"
    },
    {
     "k": "err",
     "n": 2,
     "text": "Tu passes sur le bout de la barre.",
-    "tag": "[surprised]"
+    "tag": "[serious]"
    },
    {
     "k": "fix",
@@ -249,13 +249,13 @@
     "k": "err",
     "n": 3,
     "text": "Et tu regardes la barre.",
-    "tag": "[playfully exasperated]"
+    "tag": "[serious]"
    },
    {
     "k": "fix",
     "n": 3,
     "text": "Regarde loin, là où tu vas après.",
-    "tag": "[excited]"
+    "tag": "[warmly]"
    }
   ]
  }

@@ -6,8 +6,11 @@ D = os.path.join(os.path.dirname(__file__), "..", "modeles", "carriere")
 eps = json.load(open(os.path.join(D, "episodes.json")))
 for ep in sys.argv[1:]:
     sc = eps[ep]["scenes"]; parts = [(s.get("tag", "") + " " + s["text"]).strip() for s in sc]; text = " ".join(parts)
-    body = json.dumps({"text": text, "model_id": "eleven_v3",  # v3 : balises d'émotion [curious], [sighs]…
-                       "voice_settings": {"stability": 0.5, "similarity_boost": 0.8}}).encode()
+    # Réglages Camille (fondatrice) : eleven_v4, français, stabilité 0,5, ressemblance 0,75,
+    # pas de vitesse ni de style (débit naturel), MP3 44,1 kHz 128 kb/s. Balises : accroche [excited],
+    # erreurs [serious], solutions [warmly]. Un seul appel par vidéo = une piste continue. Ne pas accélérer ni couper l'audio ensuite.
+    body = json.dumps({"text": text, "model_id": "eleven_v4", "language_code": "fr",
+                       "voice_settings": {"stability": 0.5, "similarity_boost": 0.75}}).encode()
     req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE}/with-timestamps?output_format=mp3_44100_128",
                                  data=body, headers={"xi-api-key": "dummy", "Content-Type": "application/json"})
     r = json.load(urllib.request.urlopen(req))
