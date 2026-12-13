@@ -1,47 +1,262 @@
 {
-"cercle": {"loop": true, "next": null, "scenes": [
- {"k":"hook","text":"Ton cercle ressemble à un œuf ? Regarde ses traces."},
- {"k":"tease","text":"La troisième erreur, presque tout le monde la fait."},
- {"k":"err","n":1,"text":"Ton cercle part en œuf."},
- {"k":"fix","n":1,"text":"Fixe quatre points : A, les deux grands côtés, et X."},
- {"k":"err","n":2,"text":"Il rétrécit à chaque tour."},
- {"k":"fix","n":2,"text":"Ta jambe intérieure le repousse sur le cercle."},
- {"k":"err","n":3,"text":"Tu longes la piste trop longtemps, ton cercle devient un D."},
- {"k":"fix","n":3,"text":"Regarde déjà le point suivant."}]},
-"diagonale": {"loop": false, "next": "la serpentine", "scenes": [
- {"k":"hook","text":"Ta diagonale finit en banane ? Regarde ses traces."},
- {"k":"tease","text":"La troisième erreur, tout le monde la fait."},
- {"k":"err","n":1,"text":"Tu coupes le coin avant H."},
- {"k":"fix","n":1,"text":"Va au fond du coin, et quitte la piste pile en H."},
- {"k":"err","n":2,"text":"Ton cheval dérive au milieu."},
- {"k":"fix","n":2,"text":"Vise F dès le départ."},
- {"k":"err","n":3,"text":"Tu arrives après F, en biais."},
- {"k":"fix","n":3,"text":"Touche la piste pile en F, et redresse-le avant le coin."}]},
-"serpentine": {"loop": false, "next": "le départ au galop", "scenes": [
- {"k":"hook","text":"Ta serpentine fait des zigzags ? Regarde ses traces."},
- {"k":"tease","text":"La troisième erreur, tout le monde la fait."},
- {"k":"err","n":1,"text":"Tes boucles n'ont pas la même taille."},
- {"k":"fix","n":1,"text":"Partage la carrière en trois : une boucle par tiers."},
- {"k":"err","n":2,"text":"Elles ne touchent pas les grands côtés."},
- {"k":"fix","n":2,"text":"Va chercher la piste à chaque boucle."},
- {"k":"err","n":3,"text":"Tu traverses en biais."},
- {"k":"fix","n":3,"text":"Passe la ligne du milieu bien droit, et change de pli à ce moment-là."}]},
-"galop": {"loop": false, "next": "l'abord d'une barre", "scenes": [
- {"k":"hook","text":"Ton cheval trotte de plus en plus vite au lieu de galoper ? Regarde ses traces."},
- {"k":"tease","text":"La troisième erreur, tout le monde la fait."},
- {"k":"err","n":1,"text":"Tu demandes en pleine ligne droite."},
- {"k":"fix","n":1,"text":"Demande dans le coin : il est déjà incurvé."},
- {"k":"err","n":2,"text":"Il se précipite au trot."},
- {"k":"fix","n":2,"text":"Avant de demander, un demi-arrêt, et un trot calme."},
- {"k":"err","n":3,"text":"Il retombe au trot après trois foulées."},
- {"k":"fix","n":3,"text":"Garde ta jambe, et regarde loin devant."}]},
-"barre": {"loop": true, "next": null, "scenes": [
- {"k":"hook","text":"Ton cheval arrive de travers sur la barre ? Regarde ses traces."},
- {"k":"tease","text":"La troisième erreur, tout le monde la fait."},
- {"k":"err","n":1,"text":"Ton virage est trop court."},
- {"k":"fix","n":1,"text":"Tourne plus large : trois foulées droites avant la barre."},
- {"k":"err","n":2,"text":"Tu passes sur le bout de la barre."},
- {"k":"fix","n":2,"text":"Vise le milieu, dès la sortie du virage."},
- {"k":"err","n":3,"text":"Et tu regardes la barre."},
- {"k":"fix","n":3,"text":"Regarde loin, là où tu vas après."}]}
+ "cercle": {
+  "loop": true,
+  "next": null,
+  "scenes": [
+   {
+    "k": "hook",
+    "text": "Ton cercle ressemble à un œuf ? Regarde ses traces.",
+    "tag": "[curious]"
+   },
+   {
+    "k": "tease",
+    "text": "La troisième erreur, presque tout le monde la fait.",
+    "tag": "[mischievously]"
+   },
+   {
+    "k": "err",
+    "n": 1,
+    "text": "Ton cercle part en œuf.",
+    "tag": "[sighs]"
+   },
+   {
+    "k": "fix",
+    "n": 1,
+    "text": "Fixe quatre points : A, les deux grands côtés, et X.",
+    "tag": "[confident]"
+   },
+   {
+    "k": "err",
+    "n": 2,
+    "text": "Il rétrécit à chaque tour.",
+    "tag": "[surprised]"
+   },
+   {
+    "k": "fix",
+    "n": 2,
+    "text": "Ta jambe intérieure le repousse sur le cercle.",
+    "tag": "[warmly]"
+   },
+   {
+    "k": "err",
+    "n": 3,
+    "text": "Tu longes la piste trop longtemps, ton cercle devient un D.",
+    "tag": "[playfully exasperated]"
+   },
+   {
+    "k": "fix",
+    "n": 3,
+    "text": "Regarde déjà le point suivant.",
+    "tag": "[excited]"
+   }
+  ]
+ },
+ "diagonale": {
+  "loop": false,
+  "next": "la serpentine",
+  "scenes": [
+   {
+    "k": "hook",
+    "text": "Ta diagonale finit en banane ? Regarde ses traces.",
+    "tag": "[amused]"
+   },
+   {
+    "k": "tease",
+    "text": "La troisième erreur, tout le monde la fait.",
+    "tag": "[mischievously]"
+   },
+   {
+    "k": "err",
+    "n": 1,
+    "text": "Tu coupes le coin avant H.",
+    "tag": "[sighs]"
+   },
+   {
+    "k": "fix",
+    "n": 1,
+    "text": "Va au fond du coin, et quitte la piste pile en H.",
+    "tag": "[confident]"
+   },
+   {
+    "k": "err",
+    "n": 2,
+    "text": "Ton cheval dérive au milieu.",
+    "tag": "[surprised]"
+   },
+   {
+    "k": "fix",
+    "n": 2,
+    "text": "Vise F dès le départ.",
+    "tag": "[warmly]"
+   },
+   {
+    "k": "err",
+    "n": 3,
+    "text": "Tu arrives après F, en biais.",
+    "tag": "[playfully exasperated]"
+   },
+   {
+    "k": "fix",
+    "n": 3,
+    "text": "Touche la piste pile en F, et redresse-le avant le coin.",
+    "tag": "[excited]"
+   }
+  ]
+ },
+ "serpentine": {
+  "loop": false,
+  "next": "le départ au galop",
+  "scenes": [
+   {
+    "k": "hook",
+    "text": "Ta serpentine fait des zigzags ? Regarde ses traces.",
+    "tag": "[amused]"
+   },
+   {
+    "k": "tease",
+    "text": "La troisième erreur, tout le monde la fait.",
+    "tag": "[mischievously]"
+   },
+   {
+    "k": "err",
+    "n": 1,
+    "text": "Tes boucles n'ont pas la même taille.",
+    "tag": "[sighs]"
+   },
+   {
+    "k": "fix",
+    "n": 1,
+    "text": "Partage la carrière en trois : une boucle par tiers.",
+    "tag": "[confident]"
+   },
+   {
+    "k": "err",
+    "n": 2,
+    "text": "Elles ne touchent pas les grands côtés.",
+    "tag": "[surprised]"
+   },
+   {
+    "k": "fix",
+    "n": 2,
+    "text": "Va chercher la piste à chaque boucle.",
+    "tag": "[warmly]"
+   },
+   {
+    "k": "err",
+    "n": 3,
+    "text": "Tu traverses en biais.",
+    "tag": "[playfully exasperated]"
+   },
+   {
+    "k": "fix",
+    "n": 3,
+    "text": "Passe la ligne du milieu bien droit, et change de pli à ce moment-là.",
+    "tag": "[excited]"
+   }
+  ]
+ },
+ "galop": {
+  "loop": false,
+  "next": "l'abord d'une barre",
+  "scenes": [
+   {
+    "k": "hook",
+    "text": "Ton cheval trotte de plus en plus vite au lieu de galoper ? Regarde ses traces.",
+    "tag": "[curious]"
+   },
+   {
+    "k": "tease",
+    "text": "La troisième erreur, tout le monde la fait.",
+    "tag": "[mischievously]"
+   },
+   {
+    "k": "err",
+    "n": 1,
+    "text": "Tu demandes en pleine ligne droite.",
+    "tag": "[sighs]"
+   },
+   {
+    "k": "fix",
+    "n": 1,
+    "text": "Demande dans le coin : il est déjà incurvé.",
+    "tag": "[confident]"
+   },
+   {
+    "k": "err",
+    "n": 2,
+    "text": "Il se précipite au trot.",
+    "tag": "[surprised]"
+   },
+   {
+    "k": "fix",
+    "n": 2,
+    "text": "Avant de demander, un demi-arrêt, et un trot calme.",
+    "tag": "[calmly]"
+   },
+   {
+    "k": "err",
+    "n": 3,
+    "text": "Il retombe au trot après trois foulées.",
+    "tag": "[playfully exasperated]"
+   },
+   {
+    "k": "fix",
+    "n": 3,
+    "text": "Garde ta jambe, et regarde loin devant.",
+    "tag": "[excited]"
+   }
+  ]
+ },
+ "barre": {
+  "loop": true,
+  "next": null,
+  "scenes": [
+   {
+    "k": "hook",
+    "text": "Ton cheval arrive de travers sur la barre ? Regarde ses traces.",
+    "tag": "[curious]"
+   },
+   {
+    "k": "tease",
+    "text": "La troisième erreur, tout le monde la fait.",
+    "tag": "[mischievously]"
+   },
+   {
+    "k": "err",
+    "n": 1,
+    "text": "Ton virage est trop court.",
+    "tag": "[sighs]"
+   },
+   {
+    "k": "fix",
+    "n": 1,
+    "text": "Tourne plus large : trois foulées droites avant la barre.",
+    "tag": "[confident]"
+   },
+   {
+    "k": "err",
+    "n": 2,
+    "text": "Tu passes sur le bout de la barre.",
+    "tag": "[surprised]"
+   },
+   {
+    "k": "fix",
+    "n": 2,
+    "text": "Vise le milieu, dès la sortie du virage.",
+    "tag": "[warmly]"
+   },
+   {
+    "k": "err",
+    "n": 3,
+    "text": "Et tu regardes la barre.",
+    "tag": "[playfully exasperated]"
+   },
+   {
+    "k": "fix",
+    "n": 3,
+    "text": "Regarde loin, là où tu vas après.",
+    "tag": "[excited]"
+   }
+  ]
+ }
 }

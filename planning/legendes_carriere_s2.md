@@ -1,7 +1,7 @@
 # En carrière · saison 2 : légendes et publication
 
-Vidéos : `medias/videos/Horsetrack_Reel_Carriere_<Episode>.mp4` (1080×1920, 30 i/s, 16 à 18,5 s, sans musique).
-Voix off ElevenLabs (voix « Camille - Content Creator ») → déclarer **contenu IA : oui** (`isAiGenerated: true`).
+Vidéos : `medias/videos/Horsetrack_Reel_Carriere_<Episode>.mp4` (1080×1920, 30 i/s, 19 à 20 s, sans musique, bruitages doux).
+Voix off ElevenLabs v3 avec balises d’émotion (voix « Camille - Content Creator », pauses resserrées par `scripts/carriere_compact.py`) → déclarer **contenu IA : oui** (`isAiGenerated: true`).
 Modèle : `modeles/carriere/carriere.html?ep=<episode>`. Textes de voix off : `modeles/carriere/episodes.json`. Voix et minutage : `scripts/carriere_voix.py`.
 Ordre conseillé : 5 jours de suite, 18 h 30. Les épisodes 2, 3 et 4 annoncent « Demain : … » sur la dernière image, il faut donc vraiment publier l'épisode suivant le lendemain.
 Après publication : **épingler en commentaire** la question de la légende (c'est elle qui remplace la carte « Réponds en commentaire »).

@@ -41,7 +41,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family
 <div class="abs" id="next"><div></div></div>
 <script>
 const EP=new URLSearchParams(location.search).get('ep')||'cercle';
-const TEMPO=1.0;
+const TEMPO=1.12;
 function J(u){const x=new XMLHttpRequest();x.open('GET',u,false);x.send();return JSON.parse(x.responseText);}
 const CFG=J('episodes.json')[EP], TIM=J(EP+'_timing.json');
 const WORDS=TIM.words.map(w=>({w:w.w,s:w.s/TEMPO,e:w.e/TEMPO,sc:w.sc}));
@@ -118,7 +118,7 @@ SC.forEach((s,i)=>{s.end=i<SC.length-1?SC[i+1].start:WORDS[WORDS.length-1].e+0.4
  // morceaux de sous-titres (≤ 4 mots, coupe après ponctuation)
  const ch=[];let cur=[];s.ws.forEach(w=>{cur.push(w);if(cur.length>=4||/[,.:?]$/.test(w.w)&&cur.length>=2){ch.push(cur);cur=[]}});if(cur.length)ch.push(cur);s.chunks=ch;});
 const END=SC[SC.length-1].end; window.END=END;
-const S=[];SC.forEach((s,i)=>{if(i>1)S.push([s.start,'whoosh']);if(s.k==='err')S.push([s.start+0.25,'scratch']);if(s.k==='fix')S.push([s.start+0.3,'ding'])});
+const S=[];SC.forEach((s,i)=>{if(s.k==='err'){S.push([s.start,'whoosh']);S.push([s.start+0.25,'pop'])}if(s.k==='fix')S.push([s.start+0.3,'soft'])});  // bruitages doux (13/12)
 window.SOUNDS=S;
 
 // ---------- SVG carrière ----------
