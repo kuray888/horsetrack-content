@@ -218,7 +218,9 @@ function render(t){
  // pour le hook : tracé déjà complet à t=0 (le problème se voit tout de suite)
  const dist=pr*total;
  s.dots.forEach((d,k)=>d.setAttribute('opacity',s.steps[k].s<=dist?1:0));
- const hp=at(s.pts,s.L,dist);horseG.setAttribute('transform',`translate(${hp.x},${hp.y}) rotate(${hp.ang*180/PI})`);
+ const HOOKV=16; // accroche : le cheval avance (16 m/s) et boucle sur son tracé, traces déjà toutes visibles
+ const hd=isHook?(loopTail?0:(t*HOOKV)%total):dist;
+ const hp=at(s.pts,s.L,hd);horseG.setAttribute('transform',`translate(${hp.x},${hp.y}) rotate(${hp.ang*180/PI})`);
  (s.ptsEl||[]).forEach(c=>{const p=[+c.getAttribute('cx'),+c.getAttribute('cy')];const near=Math.hypot(p[0]-hp.x,p[1]-hp.y)<2.5;
   c.setAttribute('r',near?1.3:0.9);c.setAttribute('fill',near?'rgba(46,158,91,.35)':'none')});
  (s.crossEl||[]).forEach(c=>c.setAttribute('opacity',P(lt,0.3,0.3)));
