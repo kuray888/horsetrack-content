@@ -1,10 +1,12 @@
 """Génère la voix off (ElevenLabs, voix Camille) + minutage par mot pour chaque épisode En carrière.
-Usage : python3 scripts/carriere_voix.py <episode> [...]  → modeles/carriere/<ep>.mp3 et <ep>_timing.json"""
+Usage : python3 scripts/carriere_voix.py [--dossier modeles/cours] <episode> [...]  → <dossier>/<ep>.mp3 et <ep>_timing.json"""
 import sys, json, base64, os, urllib.request
 VOICE = "Da9VfudgKUvFOKayCiue"  # Camille - Content Creator (choix de la fondatrice, 13/12)
+args = sys.argv[1:]
 D = os.path.join(os.path.dirname(__file__), "..", "modeles", "carriere")
+if args and args[0] == "--dossier": D = os.path.join(os.path.dirname(__file__), "..", args[1]); args = args[2:]
 eps = json.load(open(os.path.join(D, "episodes.json")))
-for ep in sys.argv[1:]:
+for ep in args:
     sc = eps[ep]["scenes"]; parts = [(s.get("tag", "") + " " + s["text"]).strip() for s in sc]; text = " ".join(parts)
     # Réglages Camille (fondatrice) : eleven_v4, français, stabilité 0,5, ressemblance 0,75,
     # pas de vitesse ni de style (débit naturel), MP3 44,1 kHz 128 kb/s. Balises : accroche [excited],
