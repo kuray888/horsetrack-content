@@ -70,5 +70,861 @@
     "text": "Pour vérifier, un coup d'œil à son épaule intérieure, sans pencher le buste."
    }
   ]
+ },
+ "position": {
+  "loop": true,
+  "engine": "lecon",
+  "scenes": [
+   {
+    "k": "hook",
+    "tag": "[excited]",
+    "text": "Ta position à cheval : regarde la ligne.",
+    "hook": [
+     "Ta position",
+     "à cheval ?",
+     "Regarde la ligne"
+    ],
+    "chip": "oreille · épaule · hanche · talon",
+    "gait": "pas",
+    "ov": [
+     "align"
+    ]
+   },
+   {
+    "k": "tease",
+    "tag": "[excited]",
+    "text": "La troisième erreur, presque tout le monde la fait.",
+    "chip": "la 3ᵉ, presque tout le monde la fait 👀",
+    "gait": "pas",
+    "ov": [
+     "align"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Ton buste part en avant.",
+    "n": 1,
+    "t": "Le buste en avant",
+    "chip": "tu tombes devant la ligne",
+    "gait": "pas",
+    "pose": {
+     "lean": 30
+    },
+    "ov": [
+     "align"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Grandis-toi : épaules au-dessus des hanches.",
+    "t": "Épaules sur les hanches",
+    "chip": "grandis-toi",
+    "gait": "pas",
+    "ov": [
+     "align"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Ta jambe part devant, comme sur une chaise.",
+    "n": 2,
+    "t": "La jambe devant",
+    "chip": "assise comme sur une chaise",
+    "gait": "pas",
+    "pose": {
+     "legX": 62,
+     "legY": -30,
+     "lean": -10
+    },
+    "ov": [
+     "align"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Ramène ton talon sous ta hanche.",
+    "t": "Talon sous la hanche",
+    "chip": "hanche et talon alignés",
+    "gait": "pas",
+    "ov": [
+     "align"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Et tes talons remontent.",
+    "n": 3,
+    "t": "Les talons qui remontent",
+    "chip": "la pointe du pied plonge",
+    "gait": "pas",
+    "pose": {
+     "heel": 42,
+     "legY": -10
+    },
+    "ov": [
+     "mark:heel"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Descends ton poids dans tes talons, sans te raidir.",
+    "t": "Le poids dans les talons",
+    "chip": "talon plus bas que la pointe",
+    "gait": "pas",
+    "pose": {
+     "heel": -16,
+     "legY": 4
+    },
+    "ov": [
+     "mark:heel",
+     "align"
+    ]
+   }
+  ]
+ },
+ "mains": {
+  "loop": true,
+  "engine": "lecon",
+  "scenes": [
+   {
+    "k": "hook",
+    "tag": "[excited]",
+    "text": "Au trot, tes mains bougent ? Regarde tes rênes.",
+    "hook": [
+     "Au trot,",
+     "tes mains ?",
+     "Regarde tes rênes"
+    ],
+    "chip": "regarde ses mains 👀",
+    "gait": "trot",
+    "pose": {
+     "post": 1,
+     "handBounce": 1
+    },
+    "ov": [
+     "mark:hands"
+    ]
+   },
+   {
+    "k": "tease",
+    "tag": "[excited]",
+    "text": "La troisième, on la voit partout.",
+    "chip": "la 3ᵉ, on la voit partout 👀",
+    "gait": "trot",
+    "pose": {
+     "post": 1,
+     "handBounce": 1
+    },
+    "ov": [
+     "mark:hands"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Tes mains montent et descendent avec toi.",
+    "n": 1,
+    "t": "Les mains qui sautent",
+    "chip": "elles suivent ton corps",
+    "gait": "trot",
+    "pose": {
+     "post": 1,
+     "handBounce": 1
+    },
+    "ov": [
+     "mark:hands"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Garde-les fixes : c'est ton bassin qui bouge, pas tes mains.",
+    "t": "Des mains fixes",
+    "chip": "le bassin bouge, pas les mains",
+    "gait": "trot",
+    "pose": {
+     "post": 1
+    },
+    "ov": [
+     "mark:hands"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Tes rênes flottent.",
+    "n": 2,
+    "t": "Des rênes qui flottent",
+    "chip": "aucun contact",
+    "gait": "trot",
+    "pose": {
+     "post": 1,
+     "sag": 44
+    },
+    "ov": [
+     "mark:rein"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Raccourcis-les : un contact léger, mais constant.",
+    "t": "Un contact léger et constant",
+    "chip": "raccourcis tes rênes",
+    "gait": "trot",
+    "pose": {
+     "post": 1,
+     "sag": 2
+    },
+    "ov": [
+     "mark:rein"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Tes poignets sont cassés, les mains trop basses.",
+    "n": 3,
+    "t": "Les poignets cassés",
+    "chip": "la ligne est brisée",
+    "gait": "trot",
+    "pose": {
+     "post": 1,
+     "handY": 34,
+     "handX": -6
+    },
+    "ov": [
+     "line"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Fais une ligne droite du coude à la bouche du cheval.",
+    "t": "Coude – main – bouche",
+    "chip": "une ligne droite",
+    "gait": "trot",
+    "pose": {
+     "post": 1,
+     "handY": -22,
+     "handX": 12
+    },
+    "ov": [
+     "line"
+    ]
+   }
+  ]
+ },
+ "arret": {
+  "loop": true,
+  "engine": "lecon",
+  "scenes": [
+   {
+    "k": "hook",
+    "tag": "[excited]",
+    "text": "Ton cheval s'arrête quand il veut ? Regarde l'arrêt.",
+    "hook": [
+     "Ton arrêt",
+     "est-il carré ?",
+     "Regarde ses jambes"
+    ],
+    "chip": "regarde ses postérieurs 👀",
+    "gait": [
+     [
+      0,
+      "pas"
+     ],
+     [
+      0.55,
+      "arret"
+     ]
+    ]
+   },
+   {
+    "k": "tease",
+    "tag": "[excited]",
+    "text": "La dernière, presque tout le monde l'oublie.",
+    "chip": "la dernière, presque tout le monde l’oublie 👀",
+    "gait": "pas"
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Tu tires sur les rênes : il lève la tête.",
+    "n": 1,
+    "t": "Tirer sur les rênes",
+    "chip": "il lève la tête",
+    "gait": [
+     [
+      0,
+      "pas"
+     ],
+     [
+      0.45,
+      "arret"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      {}
+     ],
+     [
+      0.3,
+      {
+       "handX": -36,
+       "lean": -12,
+       "headUp": -18,
+       "sag": 0
+      }
+     ]
+    ],
+    "ov": [
+     "mark:hands",
+     "mark:head"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Assieds-toi et ferme les doigts, sans tirer.",
+    "t": "S’asseoir, fermer les doigts",
+    "chip": "le poids dans ta selle",
+    "gait": [
+     [
+      0,
+      "pas"
+     ],
+     [
+      0.45,
+      "arret"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      {}
+     ],
+     [
+      0.3,
+      {
+       "lean": -3,
+       "handX": -6,
+       "sag": 2
+      }
+     ]
+    ],
+    "ov": [
+     "mark:seat",
+     "mark:hands"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Sans tes jambes, il s'arrête avec les postérieurs loin derrière.",
+    "n": 2,
+    "t": "Arrêter sans les jambes",
+    "chip": "les postérieurs traînent",
+    "gait": [
+     [
+      0,
+      "pas"
+     ],
+     [
+      0.4,
+      "arret"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      {}
+     ],
+     [
+      0.35,
+      {
+       "hindBack": 1,
+       "pill": "✗ pas carré"
+      }
+     ]
+    ],
+    "ov": [
+     "mark:hind"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Garde tes jambes : il s'arrête carré, sur ses quatre pieds.",
+    "t": "Un arrêt carré",
+    "chip": "jambes au contact",
+    "gait": [
+     [
+      0,
+      "pas"
+     ],
+     [
+      0.4,
+      "arret"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      {}
+     ],
+     [
+      0.35,
+      {
+       "squeeze": 1,
+       "pill": "✓ carré, sur ses 4 pieds"
+      }
+     ]
+    ],
+    "ov": [
+     "mark:hind",
+     "mark:calf"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Et une fois arrêté, tu gardes la main.",
+    "n": 3,
+    "t": "Garder la main",
+    "chip": "les rênes restent tendues",
+    "gait": "arret",
+    "pose": {
+     "handX": -22,
+     "sag": 0,
+     "headUp": -8
+    },
+    "ov": [
+     "mark:hands",
+     "mark:rein"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Dès qu'il s'arrête, rends un peu la main : c'est sa récompense.",
+    "t": "Rendre la main",
+    "chip": "c’est sa récompense",
+    "gait": "arret",
+    "pose": [
+     [
+      0,
+      {
+       "handX": -22,
+       "sag": 0,
+       "headUp": -8
+      }
+     ],
+     [
+      0.3,
+      {
+       "handX": 16,
+       "sag": 30,
+       "headUp": 9
+      }
+     ]
+    ],
+    "ov": [
+     "mark:hands",
+     "mark:rein"
+    ]
+   }
+  ]
+ },
+ "trot_assis": {
+  "loop": true,
+  "engine": "lecon",
+  "scenes": [
+   {
+    "k": "hook",
+    "tag": "[excited]",
+    "text": "Trot assis : tu rebondis sur la selle ? Regarde ton bassin.",
+    "hook": [
+     "Trot assis :",
+     "tu rebondis ?",
+     "Regarde ton bassin"
+    ],
+    "chip": "regarde sa selle 👀",
+    "gait": "trot",
+    "pose": {
+     "stiff": 1
+    },
+    "ov": [
+     "mark:seat"
+    ]
+   },
+   {
+    "k": "tease",
+    "tag": "[excited]",
+    "text": "La troisième erreur, presque tout le monde la fait.",
+    "chip": "la 3ᵉ, presque tout le monde la fait 👀",
+    "gait": "trot",
+    "pose": {
+     "stiff": 1
+    },
+    "ov": [
+     "mark:seat"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Au trot assis, tu te raidis et tu rebondis.",
+    "n": 1,
+    "t": "Raide, tu rebondis",
+    "chip": "le dos bloqué",
+    "gait": "trot",
+    "pose": {
+     "stiff": 1,
+     "lean": -2
+    },
+    "ov": [
+     "mark:seat"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Relâche le bas du dos, ton bassin suit le mouvement.",
+    "t": "Le bassin suit",
+    "chip": "le bas du dos souple",
+    "gait": "trot",
+    "pose": {
+     "follow": 1,
+     "lean": -3
+    },
+    "ov": [
+     "mark:seat"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Tu serres les genoux pour tenir.",
+    "n": 2,
+    "t": "Les genoux serrés",
+    "chip": "la jambe remonte",
+    "gait": "trot",
+    "pose": {
+     "stiff": 0.5,
+     "legX": -8,
+     "legY": -30,
+     "heel": 24
+    },
+    "ov": [
+     "mark:knee"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Relâche les genoux, laisse descendre ta jambe.",
+    "t": "La jambe descend",
+    "chip": "genoux souples",
+    "gait": "trot",
+    "pose": {
+     "follow": 1,
+     "legY": 6,
+     "heel": -12
+    },
+    "ov": [
+     "mark:knee",
+     "mark:heel"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Et tu fais tout ton échauffement au trot assis.",
+    "n": 3,
+    "t": "Échauffer au trot assis",
+    "chip": "son dos est encore froid",
+    "gait": "trot",
+    "pose": {
+     "follow": 1,
+     "headUp": -12,
+     "pill": "échauffement : trot assis"
+    },
+    "ov": [
+     "mark:back"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Pour échauffer son dos, commence au trot enlevé.",
+    "t": "D’abord le trot enlevé",
+    "chip": "il s’étire, son dos se libère",
+    "gait": "trot",
+    "pose": {
+     "post": 1,
+     "headUp": 10,
+     "pill": "échauffement : trot enlevé"
+    },
+    "ov": [
+     "mark:back"
+    ]
+   }
+  ]
+ },
+ "transition": {
+  "loop": true,
+  "engine": "lecon",
+  "scenes": [
+   {
+    "k": "hook",
+    "tag": "[excited]",
+    "text": "Ton cheval part au trot en traînant ? Regarde la transition.",
+    "hook": [
+     "Pas → trot :",
+     "il traîne ?",
+     "Regarde la transition"
+    ],
+    "chip": "regarde ses talons 👀",
+    "gait": "pas",
+    "pose": {
+     "kick": 1
+    },
+    "ov": [
+     "mark:heel"
+    ]
+   },
+   {
+    "k": "tease",
+    "tag": "[excited]",
+    "text": "La troisième, tu la fais sûrement sans le savoir.",
+    "chip": "la 3ᵉ, tu la fais sûrement 👀",
+    "gait": "pas",
+    "pose": {
+     "kick": 1
+    },
+    "ov": [
+     "mark:heel"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Tu demandes sans prévenir.",
+    "n": 1,
+    "t": "Demander sans prévenir",
+    "chip": "il est surpris",
+    "gait": [
+     [
+      0,
+      "pas"
+     ],
+     [
+      0.5,
+      "trot"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      {}
+     ],
+     [
+      0.45,
+      {
+       "headUp": -18,
+       "lean": 8
+      }
+     ],
+     [
+      0.85,
+      {
+       "headUp": -6
+      }
+     ]
+    ],
+    "ov": [
+     "mark:head"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Préviens-le d'abord : un demi-arrêt.",
+    "t": "Le demi-arrêt",
+    "chip": "il se prépare",
+    "gait": [
+     [
+      0,
+      "pas"
+     ],
+     [
+      0.6,
+      "trot"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      {}
+     ],
+     [
+      0.15,
+      {
+       "handX": -8,
+       "lean": -3,
+       "pill": "demi-arrêt"
+      }
+     ],
+     [
+      0.55,
+      {
+       "pill": "et… trot !"
+      }
+     ]
+    ],
+    "ov": [
+     "mark:hands"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Tu donnes des coups de talon à chaque foulée.",
+    "n": 2,
+    "t": "Les coups de talon",
+    "chip": "il s’endort dessus",
+    "gait": "pas",
+    "pose": {
+     "kick": 1
+    },
+    "ov": [
+     "mark:heel"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Une pression des deux jambes, puis tu relâches.",
+    "t": "Presser, puis relâcher",
+    "chip": "une demande, une seule",
+    "gait": [
+     [
+      0,
+      "pas"
+     ],
+     [
+      0.45,
+      "trot"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      {}
+     ],
+     [
+      0.2,
+      {
+       "squeeze": 1,
+       "pill": "je presse"
+      }
+     ],
+     [
+      0.5,
+      {
+       "pill": "je relâche"
+      }
+     ]
+    ],
+    "ov": [
+     "mark:calf"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Pour revenir au pas, tu tires et tu te penches en arrière.",
+    "n": 3,
+    "t": "Tirer pour revenir au pas",
+    "chip": "il se braque",
+    "gait": [
+     [
+      0,
+      "trot"
+     ],
+     [
+      0.5,
+      "pas"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      {}
+     ],
+     [
+      0.3,
+      {
+       "lean": -24,
+       "handX": -36,
+       "headUp": -16,
+       "sag": 0
+      }
+     ]
+    ],
+    "ov": [
+     "mark:hands",
+     "mark:head"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Assieds-toi, ferme les doigts, et cède dès qu'il marche.",
+    "t": "S’asseoir, puis céder",
+    "chip": "tu cèdes dès qu’il marche",
+    "gait": [
+     [
+      0,
+      "trot"
+     ],
+     [
+      0.45,
+      "pas"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      {}
+     ],
+     [
+      0.25,
+      {
+       "lean": -3,
+       "handX": -6
+      }
+     ],
+     [
+      0.62,
+      {
+       "handX": 14,
+       "sag": 18
+      }
+     ]
+    ],
+    "ov": [
+     "mark:hands"
+    ]
+   }
+  ]
  }
 }
