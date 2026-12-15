@@ -1,9 +1,74 @@
 {
-"pas_trot": {"loop": true, "next": null, "scenes": [
- {"k":"hook","tag":"[excited]","text":"Au pas, au trot : tu sais ce que font ses quatre jambes ? Regarde."},
- {"k":"tease","tag":"[excited]","text":"La dernière astuce, beaucoup de cavalières l'oublient."},
- {"k":"pas","tag":"[warmly]","text":"Le pas : quatre temps, un pied après l'autre."},
- {"k":"trot","tag":"[warmly]","text":"Le trot : deux temps, les jambes par paires, en diagonale."},
- {"k":"enleve","tag":"[warmly]","text":"Au trot enlevé, lève-toi quand l'épaule extérieure avance."},
- {"k":"change","tag":"[warmly]","text":"Et quand tu changes de main, reste assise un temps de plus."}]}
+ "pas_trot": {
+  "loop": true,
+  "next": null,
+  "scenes": [
+   {
+    "k": "hook",
+    "tag": "[excited]",
+    "text": "Au pas, au trot : tu sais ce que font ses quatre jambes ? Regarde."
+   },
+   {
+    "k": "tease",
+    "tag": "[excited]",
+    "text": "La dernière astuce, beaucoup de cavalières l'oublient."
+   },
+   {
+    "k": "pas",
+    "tag": "[warmly]",
+    "text": "Le pas : quatre temps, un pied après l'autre."
+   },
+   {
+    "k": "trot",
+    "tag": "[warmly]",
+    "text": "Le trot : deux temps, les jambes par paires, en diagonale."
+   },
+   {
+    "k": "enleve",
+    "tag": "[warmly]",
+    "text": "Au trot enlevé, lève-toi quand l'épaule extérieure avance."
+   },
+   {
+    "k": "change",
+    "tag": "[warmly]",
+    "text": "Et quand tu changes de main, reste assise un temps de plus."
+   }
+  ]
+ },
+ "galop": {
+  "loop": true,
+  "next": null,
+  "scenes": [
+   {
+    "k": "hook",
+    "tag": "[excited]",
+    "text": "Au galop, ton cheval part du bon pied ? Regarde ses jambes."
+   },
+   {
+    "k": "tease",
+    "tag": "[excited]",
+    "text": "L'astuce pour vérifier, c'est à la fin."
+   },
+   {
+    "k": "temps",
+    "tag": "[warmly]",
+    "text": "Le galop : trois temps, puis une suspension."
+   },
+   {
+    "k": "ordre",
+    "tag": "[warmly]",
+    "text": "D'abord le postérieur extérieur, puis la diagonale, puis l'antérieur intérieur."
+   },
+   {
+    "k": "pied",
+    "tag": "[warmly]",
+    "text": "À main droite, c'est l'antérieur droit qui part devant : c'est le bon pied."
+   },
+   {
+    "k": "verif",
+    "tag": "[warmly]",
+    "text": "Pour vérifier, un coup d'œil à son épaule intérieure, sans pencher le buste."
+   }
+  ]
+ }
 }

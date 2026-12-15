@@ -54,15 +54,23 @@ const oB=x=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)
 const fr=x=>x-Math.floor(x);
 
 // ---------- textes des scènes ----------
-const TXT={
+const TXTS={pas_trot:{
  hook:{hook:['Pas, trot :','ses 4 jambes ?','Regarde bien'],chip:'regarde ses sabots 👀'},
  tease:{hook:['Pas, trot :','ses 4 jambes ?','Regarde bien'],chip:'la dernière astuce, beaucoup l’oublient 👀'},
  pas:{tag:'LEÇON · 1/4',t:'Le pas : 4 temps',chip:'un pied après l’autre'},
  trot:{tag:'LEÇON · 2/4',t:'Le trot : 2 temps',chip:'par paires, en diagonale'},
  enleve:{tag:'LEÇON · 3/4',t:'Le trot enlevé',chip:'debout quand l’épaule extérieure avance'},
- change:{tag:'LEÇON · 4/4',t:'Changer de diagonal',chip:'assise, assise… et c’est reparti'}};
+ change:{tag:'LEÇON · 4/4',t:'Changer de diagonal',chip:'assise, assise… et c’est reparti'}},
+galop:{
+ hook:{hook:['Au galop,','le bon pied ?','Regarde ses jambes'],chip:'regarde ses sabots 👀'},
+ tease:{hook:['Au galop,','le bon pied ?','Regarde ses jambes'],chip:'l’astuce pour vérifier, à la fin 👀'},
+ temps:{tag:'LEÇON · 1/4',t:'Le galop : 3 temps',chip:'puis une suspension'},
+ ordre:{tag:'LEÇON · 2/4',t:'Dans quel ordre ?',chip:'post. ext. → diagonale → ant. int.'},
+ pied:{tag:'LEÇON · 3/4',t:'Le bon pied',chip:'main droite = antérieur droit devant'},
+ verif:{tag:'LEÇON · 4/4',t:'Comment vérifier',chip:'un coup d’œil, pas le buste'}}};
+const TXT=TXTS[EP];
 // allure de chaque scène
-const GAIT={hook:'trot',tease:'trot',pas:'pas',trot:'trot',enleve:'trot',change:'trot'};
+const GAIT={hook:EP==='galop'?'galop':'trot',tease:EP==='galop'?'galop':'trot',pas:'pas',trot:'trot',enleve:'trot',change:'trot',temps:'galop',ordre:'galop',pied:'galop',verif:'galop'};
 
 // ---------- scènes (calées sur la voix) ----------
 const SC=CFG.scenes.map((s,i)=>{const ws=WORDS.filter(w=>w.sc===i);return Object.assign({},s,{start:i?ws[0].s-0.08:0,ws})});
@@ -77,7 +85,9 @@ function sceneAt(t){let i=0;for(let k=0;k<SC.length;k++)if(t>=SC[k].start)i=k;re
 // Pas : 4 temps, ordre PG → AG → PD → AD. Trot : 2 temps en diagonale (AG+PD, puis AD+PG), temps de suspension.
 const G={
  pas:{T:1.25,d:0.62,A:56,H:30,off:{PG:0,AG:0.25,PD:0.5,AD:0.75},bob:(p)=>4*Math.sin(4*PI*p),nod:(p)=>3.5*Math.sin(4*PI*p+0.6)},
- trot:{T:0.78,d:0.42,A:66,H:52,off:{AG:0,PD:0,AD:0.5,PG:0.5},bob:(p)=>-9*Math.cos(4*PI*(p-0.1)),nod:(p)=>1.2*Math.sin(4*PI*p)}};
+ trot:{T:0.78,d:0.42,A:66,H:52,off:{AG:0,PD:0,AD:0.5,PG:0.5},bob:(p)=>-9*Math.cos(4*PI*(p-0.1)),nod:(p)=>1.2*Math.sin(4*PI*p)},
+ // galop à droite (main droite) : 3 temps = PG, puis la diagonale PD + AG, puis AD (antérieur intérieur, qui « mène »), puis suspension
+ galop:{T:0.66,d:0.34,A:68,H:58,off:{PG:0,PD:0.2,AG:0.2,AD:0.4},bob:(p)=>-11*Math.cos(2*PI*(p-0.55)),nod:(p)=>5*Math.sin(2*PI*(p-0.15))}};
 const S=1.12, HX=470, HY=948;            // échelle et position du cheval (corps)
 const GROUND=255;                        // sol, en coordonnées locales du cheval
 const ATT={AG:[128,38],AD:[142,32],PG:[-138,30],PD:[-124,24]};   // attaches des jambes
@@ -140,6 +150,8 @@ const shoulderTag=el('g',{opacity:0},svg);
 el('rect',{x:-150,y:-34,width:300,height:56,rx:28,fill:'#6C5FD6'},shoulderTag);
 const stTxt=el('text',{x:0,y:6,'text-anchor':'middle','font-size':30,'font-weight':900,fill:'#fff','font-family':'Inter'},shoulderTag);stTxt.textContent='épaule extérieure';
 const stLine=el('line',{stroke:'#6C5FD6','stroke-width':5,'stroke-dasharray':'8 7'},svg);
+const eyeL=el('line',{stroke:'#E5533D','stroke-width':8,'stroke-dasharray':'12 9','stroke-linecap':'round',opacity:0},svg);
+const eyeT=el('circle',{r:26,fill:'none',stroke:'#E5533D','stroke-width':7,opacity:0},svg);
 const susp=el('g',{opacity:0},svg);el('rect',{x:-130,y:-30,width:260,height:52,rx:26,fill:'#E5533D'},susp);
 const suT=el('text',{x:0,y:6,'text-anchor':'middle','font-size':28,'font-weight':900,fill:'#fff','font-family':'Inter'},susp);suT.textContent='suspension !';
 
@@ -189,7 +201,7 @@ function render(t){
   const j=ik(a,tg,LEN[fore?'A':'P'][0],LEN[fore?'A':'P'][1],fore?-1:1);
   L(lg.u,a,j);L(lg.l,j,tg);
   // protège (bande violette) sur l'antérieur de référence du trot enlevé
-  const isRef=post.ref===k; const m=[lerp(j[0],tg[0],0.35),lerp(j[1],tg[1],0.35)],m2=[lerp(j[0],tg[0],0.75),lerp(j[1],tg[1],0.75)];
+  const isRef=post.ref===k||((s.k==='pied'||s.k==='verif')&&k==='AD'); const m=[lerp(j[0],tg[0],0.35),lerp(j[1],tg[1],0.35)],m2=[lerp(j[0],tg[0],0.75),lerp(j[1],tg[1],0.75)];
   L(lg.b,m,m2);lg.b.setAttribute('opacity',isRef?1:0);
   const ang=Math.atan2(tg[1]-j[1],tg[0]-j[0])-PI/2;const c=Math.cos(ang),sn=Math.sin(ang);const hp=(x,y)=>`${tg[0]+x*c-y*sn},${tg[1]+x*sn+y*c}`;
   lg.h.setAttribute('d',`M${hp(-15,-4)} L${hp(17,-4)} L${hp(20,14)} L${hp(-17,14)}Z`);
@@ -197,10 +209,11 @@ function render(t){
   let num='',show=0;
   if(s.k==='pas'){const ord={PG:1,AG:2,PD:3,AD:4}[k];num=ord;show=o[k].st&&o[k].u<0.28?1:0}
   if(s.k==='trot'){num={AG:1,PD:1,AD:2,PG:2}[k];show=o[k].st?1:0}
+  if(s.k==='ordre'||s.k==='temps'){num={PG:1,PD:2,AG:2,AD:3}[k];show=o[k].st&&o[k].u<0.3?1:0}
   lg.nt.textContent=num;lg.n.setAttribute('transform',`translate(${tg[0]},${tg[1]+44}) scale(0.9)`);lg.n.setAttribute('opacity',show);
-  lg.n.firstChild.setAttribute('fill',s.k==='trot'?(num===1?'#6C5FD6':'#2E9E5B'):'#231B6B')}
+  lg.n.firstChild.setAttribute('fill',s.k==='trot'?(num===1?'#6C5FD6':'#2E9E5B'):(s.k==='ordre'||s.k==='temps')?({1:'#231B6B',2:'#6C5FD6',3:'#2E9E5B'}[num]):'#231B6B')}
  // cavalière : bassin qui monte (trot enlevé) ou suit le dos
- const r=post.r, sitBounce=(s.k==='trot'||isHook)?Math.max(0,-bob)*0.25:0;
+ const r=post.r, sitBounce=(s.k==='trot'||isHook||GAIT[s.k]==='galop')?Math.max(0,-bob)*0.25:0;
  const seat=[12+r*16,-112-r*40+sitBounce];
  const sh=[seat[0]+14+r*14,seat[1]-112];
  const foot=[34,46];const knee=ik(seat,foot,78,82,-1);
@@ -208,7 +221,8 @@ function render(t){
  L(rTorso,seat,sh);
  const hand=[118+nod*0.5,-128];const elbow=ik([sh[0],sh[1]+6],hand,62,58,1);L(rUpper,[sh[0],sh[1]+6],elbow);L(rFore,elbow,hand);
  rHand.setAttribute('cx',hand[0]);rHand.setAttribute('cy',hand[1]);L(rein,hand,[300,-150]);
- const hd=[sh[0]+10,sh[1]-40];rHead.setAttribute('cx',hd[0]);rHead.setAttribute('cy',hd[1]);
+ const look=s.k==='verif'?io(P(lt,0.4,0.4))*(1-io(P(lt,(s.end-s.start)-0.6,0.4))):0;
+ const hd=[sh[0]+10+look*10,sh[1]-40+look*12];rHead.setAttribute('cx',hd[0]);rHead.setAttribute('cy',hd[1]);
  rHair.setAttribute('d',`M${hd[0]-24},${hd[1]-4} C${hd[0]-44},${hd[1]+10} ${hd[0]-40},${hd[1]+36} ${hd[0]-22},${hd[1]+40} L${hd[0]-14},${hd[1]+8}Z`);
  rHelm.setAttribute('d',`M${hd[0]-30},${hd[1]-2} C${hd[0]-30},${hd[1]-40} ${hd[0]+30},${hd[1]-42} ${hd[0]+30},${hd[1]-4} L${hd[0]+48},${hd[1]-2} L${hd[0]+48},${hd[1]+4} L${hd[0]-30},${hd[1]+4}Z`);
  // traces de sabots sur le sable (pas de glissade : elles avancent avec le sol)
@@ -219,16 +233,24 @@ function render(t){
    e.setAttribute('cx',x);e.setAttribute('cy',HY+S*GROUND+(k[1]==='G'?14:-2)+12);e.setAttribute('opacity',(k[1]==='G'?0.75:0.45)*clamp(1-(tt-tl)/3.2))}}}
  for(;pk<prPool.length;pk++)prPool[pk].setAttribute('opacity',0);
  // étiquette épaule extérieure
- const showTag=(s.k==='enleve'||s.k==='change')?1:0;shoulderTag.setAttribute('opacity',showTag);
- const ref=post.ref||'AG';const sx=HX+S*(ATT[ref][0]+10),sy=HY+bob+S*(ATT[ref][1]+60);
+ const showTag=(s.k==='enleve'||s.k==='change'||s.k==='pied')?1:0;shoulderTag.setAttribute('opacity',showTag);
+ const ref=post.ref||(s.k==='pied'?'AD':'AG');const sx=HX+S*(ATT[ref][0]+10),sy=HY+bob+S*(ATT[ref][1]+60);
  shoulderTag.setAttribute('transform',`translate(${800},${1262})`);L(stLine,[800,1232],[sx+20,sy+40]);stLine.setAttribute('opacity',showTag);
- if(s.k==='change')stTxt.textContent=tt>=s.sw?'nouvelle épaule extérieure':'épaule extérieure';else stTxt.textContent='épaule extérieure';
- shoulderTag.firstChild.setAttribute('width',tt>=(s.sw||1e9)&&s.k==='change'?420:300);shoulderTag.firstChild.setAttribute('x',tt>=(s.sw||1e9)&&s.k==='change'?-210:-150);
+ if(s.k==='change')stTxt.textContent=tt>=s.sw?'nouvelle épaule extérieure':'épaule extérieure';else if(s.k==='pied')stTxt.textContent='antérieur droit = bon pied';else stTxt.textContent='épaule extérieure';
+ const wide=(tt>=(s.sw||1e9)&&s.k==='change')||s.k==='pied';shoulderTag.firstChild.setAttribute('width',wide?420:300);shoulderTag.firstChild.setAttribute('x',wide?-210:-150);
+ if(s.k==='verif'){const e=[HX+S*(hd[0]+18),HY+bob+S*(hd[1]+4)],tg=[HX+S*(ATT.AD[0]+16),HY+bob+S*(ATT.AD[1]+10)];L(eyeL,e,tg);eyeL.setAttribute('opacity',look);eyeT.setAttribute('cx',tg[0]);eyeT.setAttribute('cy',tg[1]);eyeT.setAttribute('opacity',look)}else{eyeL.setAttribute('opacity',0);eyeT.setAttribute('opacity',0)}
  // suspension (trot) : aucun sabot au sol
- const air=Object.values(o).every(x=>!x.st);susp.setAttribute('opacity',s.k==='trot'&&air?1:0);susp.setAttribute('transform',`translate(${HX},${HY-330})`);
+ const air=Object.values(o).every(x=>!x.st);susp.setAttribute('opacity',(s.k==='trot'||s.k==='temps')&&air?1:0);susp.setAttribute('transform',`translate(${HX},${HY-330})`);
  // panneau du bas
  const pan=$('#panel'),pst=$('#post');
- if(s.k==='pas'||s.k==='trot'){pst.style.display='none';pan.style.display='flex';
+ if(s.k==='temps'||s.k==='ordre'){pst.style.display='none';pan.style.display='flex';
+  const names={AG:'ant. gauche',AD:'ant. droit',PG:'post. gauche',PD:'post. droit'},order=['PG','PD','AG','AD'],B={PG:1,PD:2,AG:2,AD:3},C={1:'#231B6B',2:'#6C5FD6',3:'#2E9E5B'};
+  let last=null,lu=9;for(const k of order){if(o[k].st&&o[k].u<lu){lu=o[k].u;last=k}}const beat=B[last]||0;
+  pan.innerHTML=order.map(k=>{const on=o[k].st,col=C[B[k]];return `<div class="h" style="${on?`background:${col};border-color:${col};color:#fff`:''}">${k}<small>${names[k]}</small></div>`}).join('')+
+   `<div class="beat">${[1,2,3].map(n=>n===beat?`<b>${n}</b>`:n).join(' ')}</div>`}
+ else if(s.k==='pied'||s.k==='verif'){pan.style.display='none';pst.style.display='flex';const d=pst.firstChild;
+  if(s.k==='pied'){d.textContent='✓ galop à droite';d.style.background='#2E9E5B'}else{d.textContent='👀 les yeux, pas le buste';d.style.background='#6C5FD6'}}
+ else if(s.k==='pas'||s.k==='trot'){pst.style.display='none';pan.style.display='flex';
   const names={AG:'ant. gauche',AD:'ant. droit',PG:'post. gauche',PD:'post. droit'};const order=s.k==='pas'?['PG','AG','PD','AD']:['AG','PD','AD','PG'];
   let last=null,lu=9;for(const k of order){if(o[k].st&&o[k].u<lu){lu=o[k].u;last=k}}
   const beat=s.k==='pas'?({PG:1,AG:2,PD:3,AD:4}[last]||0):({AG:1,PD:1,AD:2,PG:2}[last]||0);
