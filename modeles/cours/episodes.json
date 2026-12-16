@@ -926,5 +926,537 @@
     ]
    }
   ]
+ },
+ "galop_depart": {
+  "loop": true,
+  "engine": "lecon",
+  "scenes": [
+   {
+    "k": "hook",
+    "tag": "[excited]",
+    "text": "Ton cheval ne part pas au galop ? Regarde ton buste.",
+    "hook": [
+     "Le départ",
+     "au galop ?",
+     "Regarde ton buste"
+    ],
+    "chip": "regarde sa position 👀",
+    "gait": [
+     [
+      0,
+      "trot"
+     ],
+     [
+      0.5,
+      "galop"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      {}
+     ],
+     [
+      0.4,
+      {
+       "lean": 26
+      }
+     ]
+    ],
+    "ov": [
+     "align"
+    ]
+   },
+   {
+    "k": "tease",
+    "tag": "[excited]",
+    "text": "La troisième, presque tout le monde l'oublie.",
+    "chip": "la 3ᵉ, presque tout le monde l’oublie 👀",
+    "gait": "galop",
+    "pose": {
+     "lean": 26
+    },
+    "ov": [
+     "align"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Tu te penches en avant pour le faire partir.",
+    "n": 1,
+    "t": "Le buste en avant",
+    "chip": "tu le mets sur les épaules",
+    "gait": [
+     [
+      0,
+      "trot"
+     ],
+     [
+      0.45,
+      "galop"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      {}
+     ],
+     [
+      0.3,
+      {
+       "lean": 28
+      }
+     ]
+    ],
+    "ov": [
+     "align"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Reste assise, le buste droit, et demande avec ta jambe extérieure.",
+    "t": "Assise, le buste droit",
+    "chip": "jambe extérieure un peu en arrière",
+    "gait": [
+     [
+      0,
+      "trot"
+     ],
+     [
+      0.5,
+      "galop"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      {}
+     ],
+     [
+      0.3,
+      {
+       "lean": -2,
+       "legX": -16,
+       "squeeze": 1
+      }
+     ]
+    ],
+    "ov": [
+     "align",
+     "mark:calf"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Tu le fais trotter de plus en plus vite.",
+    "n": 2,
+    "t": "Le trot qui s’emballe",
+    "chip": "il ne trouve pas le galop",
+    "gait": [
+     [
+      0,
+      "trot"
+     ],
+     [
+      0.35,
+      "trotvite"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      {}
+     ],
+     [
+      0.3,
+      {
+       "stiff": 0.7,
+       "lean": 12,
+       "pill": "de plus en plus vite…"
+      }
+     ]
+    ],
+    "ov": [
+     "mark:seat"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Un trot calme et cadencé, puis tu demandes.",
+    "t": "Un trot calme, puis demander",
+    "chip": "la cadence d’abord",
+    "gait": [
+     [
+      0,
+      "trot"
+     ],
+     [
+      0.6,
+      "galop"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      {
+       "pill": "trot calme"
+      }
+     ],
+     [
+      0.5,
+      {
+       "legX": -16,
+       "squeeze": 1,
+       "pill": "et… galop !"
+      }
+     ]
+    ],
+    "ov": [
+     "mark:calf"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Tu demandes au milieu de la ligne droite.",
+    "n": 3,
+    "t": "En pleine ligne droite",
+    "chip": "il part au hasard",
+    "gait": [
+     [
+      0,
+      "trot"
+     ],
+     [
+      0.5,
+      "galop"
+     ]
+    ],
+    "pose": {
+     "pill": "✗ au milieu de la ligne droite"
+    }
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Demande dans un coin : il partira plus facilement du bon pied.",
+    "t": "Dans le coin",
+    "chip": "le bon pied, plus facilement",
+    "gait": [
+     [
+      0,
+      "trot"
+     ],
+     [
+      0.5,
+      "galop"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      {}
+     ],
+     [
+      0.4,
+      {
+       "legX": -16,
+       "squeeze": 1,
+       "pill": "✓ dans le coin"
+      }
+     ]
+    ],
+    "ov": [
+     "mark:calf"
+    ]
+   }
+  ]
+ },
+ "reculer": {
+  "loop": true,
+  "engine": "lecon",
+  "scenes": [
+   {
+    "k": "hook",
+    "tag": "[excited]",
+    "text": "Ton cheval refuse de reculer ? Regarde tes mains.",
+    "hook": [
+     "Le reculer :",
+     "il résiste ?",
+     "Regarde tes mains"
+    ],
+    "chip": "regarde ses mains 👀",
+    "gait": "arret",
+    "pose": [
+     [
+      0,
+      {}
+     ],
+     [
+      0.3,
+      {
+       "handX": -36,
+       "lean": -10,
+       "headUp": -18,
+       "sag": 0
+      }
+     ]
+    ],
+    "ov": [
+     "mark:hands",
+     "mark:head"
+    ]
+   },
+   {
+    "k": "tease",
+    "tag": "[excited]",
+    "text": "La troisième erreur, presque tout le monde la fait.",
+    "chip": "la 3ᵉ, presque tout le monde la fait 👀",
+    "gait": "arret",
+    "pose": {
+     "handX": -36,
+     "lean": -10,
+     "headUp": -18,
+     "sag": 0
+    },
+    "ov": [
+     "mark:hands",
+     "mark:head"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Tu tires sur les rênes pour le faire reculer.",
+    "n": 1,
+    "t": "Tirer pour reculer",
+    "chip": "il lève la tête et se bloque",
+    "gait": "arret",
+    "pose": [
+     [
+      0,
+      {}
+     ],
+     [
+      0.25,
+      {
+       "handX": -38,
+       "lean": -12,
+       "headUp": -20,
+       "sag": 0
+      }
+     ]
+    ],
+    "ov": [
+     "mark:hands",
+     "mark:head"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Allège ton assiette, jambes au contact, main fixe : il cède et recule.",
+    "t": "Assiette légère, main fixe",
+    "chip": "il cède, tu cèdes",
+    "gait": [
+     [
+      0,
+      "arret"
+     ],
+     [
+      0.4,
+      "recul"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      {}
+     ],
+     [
+      0.2,
+      {
+       "lean": 7,
+       "squeeze": 1,
+       "handX": -6,
+       "sag": 2
+      }
+     ]
+    ],
+    "ov": [
+     "mark:seat",
+     "mark:hands"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Tu demandes dix pas d'un coup.",
+    "n": 2,
+    "t": "Trop de pas d’un coup",
+    "chip": "il se crispe",
+    "gait": "recul",
+    "pose": [
+     [
+      0,
+      {
+       "handX": -10,
+       "headUp": -12,
+       "sag": 0,
+       "pill": "3 pas"
+      }
+     ],
+     [
+      0.35,
+      {
+       "handX": -10,
+       "headUp": -12,
+       "sag": 0,
+       "pill": "6 pas"
+      }
+     ],
+     [
+      0.7,
+      {
+       "handX": -10,
+       "headUp": -16,
+       "sag": 0,
+       "pill": "10 pas…"
+      }
+     ]
+    ],
+    "ov": [
+     "mark:hands",
+     "mark:head"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Deux ou trois pas, puis tu rends la main.",
+    "t": "Quelques pas, puis rendre",
+    "chip": "c’est sa récompense",
+    "gait": [
+     [
+      0,
+      "recul"
+     ],
+     [
+      0.5,
+      "arret"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      {
+       "lean": 7,
+       "handX": -6,
+       "sag": 2,
+       "pill": "2… 3…"
+      }
+     ],
+     [
+      0.5,
+      {
+       "handX": 16,
+       "sag": 28,
+       "headUp": 8,
+       "pill": "et tu rends la main ✓"
+      }
+     ]
+    ],
+    "ov": [
+     "mark:hands",
+     "mark:rein"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Tu demandes alors qu'il marche encore.",
+    "n": 3,
+    "t": "Sans arrêt avant",
+    "chip": "il ne comprend pas",
+    "gait": [
+     [
+      0,
+      "pas"
+     ],
+     [
+      0.45,
+      "recul"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      {}
+     ],
+     [
+      0.4,
+      {
+       "handX": -24,
+       "headUp": -14,
+       "sag": 0,
+       "pill": "✗ il marchait encore"
+      }
+     ]
+    ],
+    "ov": [
+     "mark:head"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "D'abord un arrêt carré, bien droit, puis tu demandes.",
+    "t": "D’abord un arrêt carré",
+    "chip": "puis seulement, tu demandes",
+    "gait": [
+     [
+      0,
+      "pas"
+     ],
+     [
+      0.3,
+      "arret"
+     ],
+     [
+      0.65,
+      "recul"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      {}
+     ],
+     [
+      0.3,
+      {
+       "pill": "arrêt carré"
+      }
+     ],
+     [
+      0.65,
+      {
+       "lean": 7,
+       "squeeze": 1,
+       "handX": -6,
+       "sag": 2,
+       "pill": "puis recule ✓"
+      }
+     ]
+    ],
+    "ov": [
+     "mark:hind"
+    ]
+   }
+  ]
  }
 }

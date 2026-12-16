@@ -75,8 +75,11 @@ function poseAt(t){const i=idxAt(PK,t),c=PK[i][1],p=i?PK[i-1][1]:c,w=io(P(t,PK[i
 // ---------- allures ----------
 const G={
  pas:{T:1.25,d:0.62,A:56,H:30,off:{PG:0,AG:0.25,PD:0.5,AD:0.75},bob:(p)=>4*Math.sin(4*PI*p),nod:(p)=>3.5*Math.sin(4*PI*p+0.6)},
- trot:{T:0.78,d:0.42,A:66,H:52,off:{AG:0,PD:0,AD:0.5,PG:0.5},bob:(p)=>-9*Math.cos(4*PI*(p-0.1)),nod:(p)=>1.2*Math.sin(4*PI*p)},
+ trot:{T:0.78,d:0.42,A:66,H:52,off:{AG:0,PD:0,AD:0.5,PG:0.5},tr:1,bob:(p)=>-9*Math.cos(4*PI*(p-0.1)),nod:(p)=>1.2*Math.sin(4*PI*p)},
  galop:{T:0.66,d:0.34,A:68,H:58,off:{PG:0,PD:0.2,AG:0.2,AD:0.4},bob:(p)=>-11*Math.cos(2*PI*(p-0.55)),nod:(p)=>5*Math.sin(2*PI*(p-0.15))},
+ trotvite:{T:0.6,d:0.42,A:70,H:58,off:{AG:0,PD:0,AD:0.5,PG:0.5},tr:1,bob:(p)=>-11*Math.cos(4*PI*(p-0.1)),nod:(p)=>1.5*Math.sin(4*PI*p)},
+ // reculer : 2 temps en diagonale, le cheval va vers l'arrière (amplitude négative)
+ recul:{T:1.4,d:0.55,A:-30,H:26,off:{AG:0,PD:0,AD:0.5,PG:0.5},bob:(p)=>2*Math.sin(4*PI*p),nod:(p)=>1*Math.sin(4*PI*p)},
  arret:{T:1,d:1,A:0,H:0,off:{PG:0,PD:0,AG:0,AD:0},bob:()=>0,nod:()=>0}};
 const S=1.12, HX=470, HY=948, GROUND=255;
 const ATT={AG:[128,38],AD:[142,32],PG:[-138,30],PD:[-124,24]};
@@ -145,7 +148,7 @@ const rot=(p,c,deg)=>{const a=deg*PI/180,x=p[0]-c[0],y=p[1]-c[1];return [c[0]+x*
 function legsAt(t,hb){const {g,pg,w}=gw(t);const o={};
  const tgt=(gg,k)=>{const r=legTarget(gg,k,t);if(gg===G.arret&&k[0]==='P')r.x-=hb*58;return r};
  for(const k in ATT){const a=tgt(g,k),b=tgt(pg,k);o[k]=w>=1||pg===g?a:{x:lerp(b.x,a.x,w),y:lerp(b.y,a.y,w),st:a.st,u:a.u}}
- const bob=lerp(pg.bob(t/pg.T),g.bob(t/g.T),w),nod=lerp(pg.nod(t/pg.T),g.nod(t/g.T),w);return {o,bob,nod,g,trot:lerp(pg===G.trot?1:0,g===G.trot?1:0,w)}}
+ const bob=lerp(pg.bob(t/pg.T),g.bob(t/g.T),w),nod=lerp(pg.nod(t/pg.T),g.nod(t/g.T),w);return {o,bob,nod,g,trot:lerp(pg.tr||0,g.tr||0,w)}}
 // trot enlevé : debout quand l'antérieur extérieur (AG, côté visible, main droite) est en l'air
 function postR(t){const u=fr(t/G.trot.T-G.trot.off.AG);return u>=0.5?Math.sin(PI*(u-0.5)/0.5):0}
 
