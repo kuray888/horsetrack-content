@@ -67,7 +67,7 @@ function sceneAt(t){let i=0;for(let k=0;k<SC.length;k++)if(t>=SC[k].start)i=k;re
 const kfs=v=>Array.isArray(v)?v:[[0,v]];
 const SEG=[],PK=[];
 SC.forEach(s=>{const d=s.end-s.start;kfs(s.gait||'pas').forEach(([f,g])=>SEG.push([s.start+f*d,g]));kfs(s.pose||{}).forEach(([f,p])=>PK.push([s.start+f*d,p]))});
-const DEF={lean:0,legX:0,legY:0,heel:0,handX:0,handY:0,handBounce:0,sag:6,headUp:0,hindBack:0,post:0,stiff:0,follow:0,kick:0,squeeze:0};
+const DEF={lean:0,legX:0,legY:0,heel:0,handX:0,handY:0,handBounce:0,sag:6,headUp:0,hindBack:0,post:0,stiff:0,follow:0,kick:0,squeeze:0,postAmp:1,hardLand:0,handFollow:0,block:0,pump:0,swing:0,stirLong:0,hang:0,footIn:0};
 function idxAt(L,t){let i=0;for(let k=0;k<L.length;k++)if(t>=L[k][0])i=k;return i}
 function poseAt(t){const i=idxAt(PK,t),c=PK[i][1],p=i?PK[i-1][1]:c,w=io(P(t,PK[i][0],0.4)),o={};
  for(const k in DEF)o[k]=lerp(k in p?p[k]:DEF[k],k in c?c[k]:DEF[k],w);o.pill=c.pill||null;return o}
@@ -80,8 +80,9 @@ const G={
  trotvite:{T:0.6,d:0.42,A:70,H:58,off:{AG:0,PD:0,AD:0.5,PG:0.5},tr:1,bob:(p)=>-11*Math.cos(4*PI*(p-0.1)),nod:(p)=>1.5*Math.sin(4*PI*p)},
  // reculer : 2 temps en diagonale, le cheval va vers l'arrière (amplitude négative)
  recul:{T:1.4,d:0.55,A:-30,H:26,off:{AG:0,PD:0,AD:0.5,PG:0.5},bob:(p)=>2*Math.sin(4*PI*p),nod:(p)=>1*Math.sin(4*PI*p)},
+ paslent:{T:1.75,d:0.64,A:42,H:18,off:{PG:0,AG:0.25,PD:0.5,AD:0.75},bob:(p)=>2.5*Math.sin(4*PI*p),nod:(p)=>2.5*Math.sin(4*PI*p+0.6)},
  arret:{T:1,d:1,A:0,H:0,off:{PG:0,PD:0,AG:0,AD:0},bob:()=>0,nod:()=>0}};
-const S=1.12, HX=470, HY=948, GROUND=255;
+const GROUND=255, S=1.12*(CFG.zoom||1), HX=CFG.hx||470, HY=1233.6-GROUND*S;   // zoom optionnel par épisode (étriers)
 const ATT={AG:[128,38],AD:[142,32],PG:[-138,30],PD:[-124,24]};
 const LEN={A:[108,126],P:[118,118]};
 for(const k in G){const g=G[k];g.v=g.A?2*g.A*S/(g.d*g.T):0}
@@ -107,7 +108,7 @@ const LETTERS=['E','H','C','M','B','F','A','K'];const boards=[];
 for(let i=0;i<3;i++){const g=el('g',{},fence);el('rect',{x:-62,y:0,width:124,height:124,rx:14,fill:'#fff',stroke:'#231B6B','stroke-width':6},g);
  const tx=el('text',{x:0,y:92,'text-anchor':'middle','font-size':92,'font-weight':900,fill:'#231B6B','font-family':'Inter'},g);boards.push([g,tx])}
 const prPool=[];for(let i=0;i<40;i++)prPool.push(el('ellipse',{rx:20,ry:7,fill:'#b98c55',opacity:0},prints));
-const H=el('g',{});
+const H=el('g',{id:'H'});
 const farLegs=el('g',{},H), tail=el('path',{fill:'none',stroke:'#3a2418','stroke-width':26,'stroke-linecap':'round'},H);
 el('path',{fill:'#B66A38',d:'M-205 -15 C-210 -85 -130 -96 -40 -90 C60 -96 140 -102 178 -62 C205 -30 195 42 150 62 C60 84 -60 84 -150 70 C-200 58 -208 22 -205 -15Z'},H);
 el('path',{fill:'#A25B2E',d:'M-205 -15 C-205 30 -180 60 -150 70 C-100 50 -100 0 -140 -40 C-170 -55 -200 -45 -205 -15Z',opacity:.55},H);
@@ -126,6 +127,7 @@ function mkLeg(p,dark){const g=el('g',{},p);return {u:el('line',{stroke:dark?'#8
  l:el('line',{stroke:dark?'#8E4E27':'#B66A38','stroke-width':22,'stroke-linecap':'round'},g),h:el('path',{fill:'#3a2418'},g)}}
 const LEG={AD:mkLeg(farLegs,1),PD:mkLeg(farLegs,1),AG:mkLeg(nearLegs,0),PG:mkLeg(nearLegs,0)};
 const R=el('g',{},H);
+const sLeather=el('line',{stroke:'#5b3a29','stroke-width':7},R), sIron=el('path',{fill:'none',stroke:'#8b929e','stroke-width':8,'stroke-linejoin':'round'},R);
 const rThigh=el('line',{stroke:'#EFE6D2','stroke-width':34,'stroke-linecap':'round'},R), rShin=el('line',{stroke:'#2a1c14','stroke-width':26,'stroke-linecap':'round'},R);
 const rFoot=el('path',{fill:'#2a1c14'},R);
 const rTorso=el('line',{stroke:'#231B6B','stroke-width':50,'stroke-linecap':'round'},R);
@@ -140,6 +142,16 @@ const alignDots=[0,1,2,3].map(()=>el('circle',{r:9,opacity:0},OV));
 const lineL=el('polyline',{fill:'none','stroke-width':7,'stroke-dasharray':'14 9','stroke-linecap':'round','stroke-linejoin':'round',opacity:0},OV);
 const rings=[0,1,2].map(()=>el('circle',{fill:'none','stroke-width':7,opacity:0},OV));
 
+// loupe (épisode étriers) : grossit le pied de la cavalière en direct
+const LP={c:[205,735],r:140,k:1.9};
+const loupe=el('g',{opacity:0});
+if(CFG.loupe){const d=el('defs',{});const cp=el('clipPath',{id:'lc'},d);el('circle',{cx:LP.c[0],cy:LP.c[1],r:LP.r},cp)}
+const lLine=el('line',{stroke:'#231B6B','stroke-width':5,'stroke-dasharray':'10 8'},loupe);
+el('circle',{cx:LP.c[0],cy:LP.c[1],r:LP.r,fill:'#CBE2B0'},loupe);
+const lIn=el('g',{'clip-path':'url(#lc)'},loupe);const lUse=el('use',{href:'#H'},lIn);
+el('circle',{cx:LP.c[0],cy:LP.c[1],r:LP.r,fill:'none',stroke:'#231B6B','stroke-width':9},loupe);
+const lTag=el('g',{},loupe);el('rect',{x:LP.c[0]-70,y:LP.c[1]+LP.r-22,width:140,height:44,rx:22,fill:'#231B6B'},lTag);
+const lTx=el('text',{x:LP.c[0],y:LP.c[1]+LP.r+10,'text-anchor':'middle','font-size':26,'font-weight':900,fill:'#fff','font-family':'Inter'},lTag);lTx.textContent='zoom';
 function ik(p,t,a,b,sg){let dx=t[0]-p[0],dy=t[1]-p[1],d=Math.hypot(dx,dy);d=Math.min(d,a+b-0.5);const base=Math.atan2(dy,dx);
  const A=Math.acos(clamp((a*a+d*d-b*b)/(2*a*d),-1,1));const th=base+sg*A;return [p[0]+a*Math.cos(th),p[1]+a*Math.sin(th)]}
 const L=(e,a,b)=>{e.setAttribute('x1',a[0]);e.setAttribute('y1',a[1]);e.setAttribute('x2',b[0]);e.setAttribute('y2',b[1])};
@@ -148,7 +160,7 @@ const rot=(p,c,deg)=>{const a=deg*PI/180,x=p[0]-c[0],y=p[1]-c[1];return [c[0]+x*
 function legsAt(t,hb){const {g,pg,w}=gw(t);const o={};
  const tgt=(gg,k)=>{const r=legTarget(gg,k,t);if(gg===G.arret&&k[0]==='P')r.x-=hb*58;return r};
  for(const k in ATT){const a=tgt(g,k),b=tgt(pg,k);o[k]=w>=1||pg===g?a:{x:lerp(b.x,a.x,w),y:lerp(b.y,a.y,w),st:a.st,u:a.u}}
- const bob=lerp(pg.bob(t/pg.T),g.bob(t/g.T),w),nod=lerp(pg.nod(t/pg.T),g.nod(t/g.T),w);return {o,bob,nod,g,trot:lerp(pg.tr||0,g.tr||0,w)}}
+ const bob=lerp(pg.bob(t/pg.T),g.bob(t/g.T),w),nod=lerp(pg.nod(t/pg.T),g.nod(t/g.T),w);return {o,bob,nod,g,trot:lerp(pg.tr||0,g.tr||0,w),mv:lerp(pg.A?1:0,g.A?1:0,w)}}
 // trot enlevé : debout quand l'antérieur extérieur (AG, côté visible, main droite) est en l'air
 function postR(t){const u=fr(t/G.trot.T-G.trot.off.AG);return u>=0.5?Math.sin(PI*(u-0.5)/0.5):0}
 
@@ -170,7 +182,7 @@ function render(t){
  boards.forEach(([g,tx],k)=>{const span=1500,raw=k*span+300-gx,cyc=Math.floor(-raw/(3*span)+1),x=raw+cyc*3*span;
   g.setAttribute('transform',`translate(${x},${995})`);tx.textContent=LETTERS[((k+3*(cyc))%LETTERS.length+LETTERS.length)%LETTERS.length]});
  const p=poseAt(tt);
- const {o,bob,nod,trot}=legsAt(tt,p.hindBack);
+ const {o,bob,nod,trot,mv,g:gg}=legsAt(tt,p.hindBack);
  H.setAttribute('transform',`translate(${HX},${HY+bob}) scale(${S})`);
  const neckRot=nod+p.headUp;neckG.setAttribute('transform',`rotate(${neckRot} 150 -60)`);
  const sw=Math.sin(tt*5)*8;tail.setAttribute('d',`M-198 -40 C-232 -20 ${-246+sw} 30 ${-236+sw*1.5} 92`);
@@ -180,37 +192,42 @@ function render(t){
   const ang=Math.atan2(tg[1]-j[1],tg[0]-j[0])-PI/2;const c=Math.cos(ang),sn=Math.sin(ang);const hp=(x,y)=>`${tg[0]+x*c-y*sn},${tg[1]+x*sn+y*c}`;
   lg.h.setAttribute('d',`M${hp(-15,-4)} L${hp(17,-4)} L${hp(20,14)} L${hp(-17,14)}Z`)}
  // cavalière
- const r=p.post>0.01?postR(tt)*p.post*trot:0;
+ const r=p.post>0.01?postR(tt)*p.post*trot*p.postAmp:0;
+ const uL=fr(tt/G.trot.T-G.trot.off.AG),dL=uL>0.5?uL-1:uL,land=p.hardLand*p.post*trot*Math.exp(-Math.pow((dL-0.03)/0.05,2));
+ const phG=fr(tt/gg.T);
  const ph=fr(tt/(G.trot.T/2));
  const sit=(1-p.post)*trot*Math.max(0,-bob)*0.25;
  const jolt=p.stiff*trot*26*Math.pow(Math.max(0,Math.sin(2*PI*(ph-0.15))),2);
- const sway=p.follow*trot*Math.sin(2*PI*ph);
- const seat=[12+r*16+sway*3,-112-r*40+sit-jolt];
- const lean=p.lean+sway*3, la=Math.atan2(14,112)+lean*PI/180;
+ const sway=p.follow*mv*Math.sin(2*PI*(gg.tr?ph:phG));
+ const seat=[12+r*16+sway*3,-112-r*40+sit-jolt+land*12];
+ const lean=p.lean+sway*3+p.pump*mv*10*Math.sin(2*PI*phG)-land*6, la=Math.atan2(14,112)+lean*PI/180;
  const sh=[seat[0]+113*Math.sin(la)+r*14,seat[1]-113*Math.cos(la)];
  const kp=p.kick*Math.pow(Math.max(0,Math.sin(2*PI*tt/0.62)),6);
- const foot=[34+p.legX-30*kp-4*p.squeeze,46+p.legY-22*kp];const knee=ik(seat,foot,78,82,-1);
+ const foot0=[34+p.legX-30*kp-4*p.squeeze+p.swing*mv*26*Math.sin(2*PI*phG),46+p.legY-22*kp+p.stirLong*4];
+ const foot=[foot0[0]-8*p.hang,foot0[1]+20*p.hang];const knee=ik(seat,foot,78,82,-1);
  L(rThigh,seat,knee);L(rShin,knee,foot);
- rFoot.setAttribute('transform',`rotate(${p.heel+25*kp} ${foot[0]} ${foot[1]})`);
+ const fang=p.heel+25*kp+30*p.stirLong+22*p.hang;rFoot.setAttribute('transform',`rotate(${fang} ${foot[0]} ${foot[1]})`);
+ if(CFG.stirrup){const ir=[foot0[0]+10-20*p.footIn,foot0[1]+12+16*p.stirLong];L(sLeather,[4,-70],[ir[0],ir[1]-30]);
+  sIron.setAttribute('d',`M${ir[0]-17},${ir[1]} L${ir[0]+17},${ir[1]} L${ir[0]+6},${ir[1]-30} L${ir[0]-6},${ir[1]-30}Z`)}else{sLeather.setAttribute('opacity',0);sIron.setAttribute('opacity',0)}
  rFoot.setAttribute('d',`M${foot[0]-16},${foot[1]-8} L${foot[0]+30},${foot[1]-4} L${foot[0]+30},${foot[1]+12} L${foot[0]-16},${foot[1]+12}Z`);
  L(rTorso,seat,sh);
- const hand=[118+p.handX+nod*0.5+r*12*p.handBounce,-128+p.handY-r*46*p.handBounce-jolt*0.6];
+ const hand=[118+p.handX+nod*(0.5*(1-p.block)+4*p.handFollow)+r*12*p.handBounce,-128+p.handY-r*46*p.handBounce-jolt*0.6];
  const elbow=ik([sh[0],sh[1]+6],hand,62,58,1);L(rUpper,[sh[0],sh[1]+6],elbow);L(rFore,elbow,hand);
  rHand.setAttribute('cx',hand[0]);rHand.setAttribute('cy',hand[1]);
- const bit=rot([300,-150],[150,-60],neckRot);const rm=[(hand[0]+bit[0])/2,(hand[1]+bit[1])/2+p.sag];
- rein.setAttribute('d',`M${hand[0]},${hand[1]} Q${rm[0]},${rm[1]+p.sag} ${bit[0]},${bit[1]}`);
+ const bit=rot([300,-150],[150,-60],neckRot);const sagE=lerp(p.sag,clamp(8-nod*3.5,0,30),p.block);const rm=[(hand[0]+bit[0])/2,(hand[1]+bit[1])/2+sagE];
+ rein.setAttribute('d',`M${hand[0]},${hand[1]} Q${rm[0]},${rm[1]+sagE} ${bit[0]},${bit[1]}`);
  const hd=rot([sh[0]+10,sh[1]-40],sh,lean);rHead.setAttribute('cx',hd[0]);rHead.setAttribute('cy',hd[1]);
  rHair.setAttribute('d',`M${hd[0]-24},${hd[1]-4} C${hd[0]-44},${hd[1]+10} ${hd[0]-40},${hd[1]+36} ${hd[0]-22},${hd[1]+40} L${hd[0]-14},${hd[1]+8}Z`);
  rHelm.setAttribute('d',`M${hd[0]-30},${hd[1]-2} C${hd[0]-30},${hd[1]-40} ${hd[0]+30},${hd[1]-42} ${hd[0]+30},${hd[1]-4} L${hd[0]+48},${hd[1]-2} L${hd[0]+48},${hd[1]+4} L${hd[0]-30},${hd[1]+4}Z`);
  // surimpressions
  const ov=s.ov||[], fade=P(lt,0.15,0.3), ocol=s.k==='err'?'#E5533D':s.k==='fix'?'#2E9E5B':'#6C5FD6';
- const heelP=rot([foot[0]-14,foot[1]+4],foot,p.heel+25*kp);
+ const heelP=rot([foot[0]-14,foot[1]+4],foot,fang);
  if(ov.includes('align')){const pts=[[hd[0]-4,hd[1]],sh,seat,heelP];alignL.setAttribute('points',pts.map(q=>q.join(',')).join(' '));alignL.setAttribute('stroke',ocol);alignL.setAttribute('opacity',fade);
   alignDots.forEach((d,k)=>{d.setAttribute('cx',pts[k][0]);d.setAttribute('cy',pts[k][1]);d.setAttribute('fill',ocol);d.setAttribute('opacity',fade)});
   L(plumb,[hd[0]-4,hd[1]-50],[hd[0]-4,heelP[1]+40]);plumb.setAttribute('opacity',fade*0.7)}
  else{alignL.setAttribute('opacity',0);plumb.setAttribute('opacity',0);alignDots.forEach(d=>d.setAttribute('opacity',0))}
  if(ov.includes('line')){lineL.setAttribute('points',[elbow,hand,bit].map(q=>q.join(',')).join(' '));lineL.setAttribute('stroke',ocol);lineL.setAttribute('opacity',fade)}else lineL.setAttribute('opacity',0);
- const MP={hands:hand,seat:[seat[0],seat[1]+8],knee,heel:heelP,calf:[(knee[0]+foot[0])/2,(knee[1]+foot[1])/2],rein:[(hand[0]+2*rm[0]+bit[0])/4,(hand[1]+2*(rm[1]+p.sag)+bit[1])/4],
+ const MP={hands:hand,seat:[seat[0],seat[1]+8],knee,heel:heelP,calf:[(knee[0]+foot[0])/2,(knee[1]+foot[1])/2],rein:[(hand[0]+2*rm[0]+bit[0])/4,(hand[1]+2*(rm[1]+sagE)+bit[1])/4],
   head:rot([318,-170],[150,-60],neckRot),back:[-125,-92],hind:[(HOOF.PG[0]+HOOF.PD[0])/2,HOOF.PG[1]-10]};
  const mk=ov.filter(x=>x.startsWith('mark:')).map(x=>x.slice(5));
  rings.forEach((rg,k)=>{if(k<mk.length){const q=MP[mk[k]];const big=mk[k]==='hind'||mk[k]==='back'?52:36;rg.setAttribute('cx',q[0]);rg.setAttribute('cy',q[1]);
@@ -222,6 +239,9 @@ function render(t){
    if(pk>=prPool.length)break;const e=prPool[pk++];const x=HX+S*(ATT[k][0]+g.A)-(gx-groundX(tl));
    e.setAttribute('cx',x);e.setAttribute('cy',HY+S*GROUND+(k[1]==='G'?14:-2)+12);e.setAttribute('opacity',(k[1]==='G'?0.75:0.45)*clamp(1-(tt-tl)/3.2))}}}
  for(;pk<prPool.length;pk++)prPool[pk].setAttribute('opacity',0);
+ if(CFG.loupe){const P=[HX+S*(foot0[0]+6),HY+bob+S*(foot0[1]-4)];loupe.setAttribute('opacity',1);
+  lUse.setAttribute('transform',`translate(${LP.c[0]},${LP.c[1]}) scale(${LP.k}) translate(${-P[0]},${-P[1]})`);
+  const ang=Math.atan2(P[1]-LP.c[1],P[0]-LP.c[0]);L(lLine,[LP.c[0]+LP.r*Math.cos(ang),LP.c[1]+LP.r*Math.sin(ang)],[P[0]-30*Math.cos(ang),P[1]-30*Math.sin(ang)])}
  // pastille
  const pill=p.pill||s.pill, pst=$('#post');
  if(pill){pst.style.display='flex';const d=pst.firstChild;d.textContent=pill;d.style.background=ocol}else pst.style.display='none';

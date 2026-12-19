@@ -1458,5 +1458,584 @@
     ]
    }
   ]
+ },
+ "galop_assis": {
+  "loop": true,
+  "engine": "lecon",
+  "scenes": [
+   {
+    "k": "hook",
+    "tag": "[excited]",
+    "text": "Au galop, tu te sens ballottée ? Regarde ton buste.",
+    "hook": [
+     "Au galop,",
+     "ballottée ?",
+     "Regarde ton buste"
+    ],
+    "chip": "regarde ses épaules 👀",
+    "gait": "galop",
+    "pose": {
+     "pump": 1
+    },
+    "ov": [
+     "align"
+    ]
+   },
+   {
+    "k": "tease",
+    "tag": "[excited]",
+    "text": "La troisième, presque tout le monde la fait.",
+    "chip": "la 3ᵉ, presque tout le monde la fait 👀",
+    "gait": "galop",
+    "pose": {
+     "pump": 1
+    },
+    "ov": [
+     "align"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Ton buste pompe d'avant en arrière.",
+    "n": 1,
+    "t": "Le buste qui pompe",
+    "chip": "tu suis avec les épaules",
+    "gait": "galop",
+    "pose": {
+     "pump": 1.2
+    },
+    "ov": [
+     "align"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Garde le buste tranquille : c'est ton bassin qui suit le galop.",
+    "t": "Le bassin suit, pas le buste",
+    "chip": "épaules calmes",
+    "gait": "galop",
+    "pose": {
+     "follow": 1,
+     "lean": -2
+    },
+    "ov": [
+     "align",
+     "mark:seat"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Tes mains restent bloquées.",
+    "n": 2,
+    "t": "Les mains bloquées",
+    "chip": "elles gênent sa tête",
+    "gait": "galop",
+    "pose": {
+     "block": 1
+    },
+    "ov": [
+     "mark:hands",
+     "mark:rein"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Laisse-les suivre le mouvement de son encolure.",
+    "t": "Des mains qui suivent",
+    "chip": "elles avancent avec sa tête",
+    "gait": "galop",
+    "pose": {
+     "handFollow": 1,
+     "follow": 1
+    },
+    "ov": [
+     "mark:hands",
+     "mark:rein"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Et tes jambes balancent à chaque foulée.",
+    "n": 3,
+    "t": "Les jambes qui balancent",
+    "chip": "elles battent comme des ailes",
+    "gait": "galop",
+    "pose": {
+     "swing": 1,
+     "follow": 1
+    },
+    "ov": [
+     "mark:calf"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Garde-les au contact, le talon bas, sans serrer.",
+    "t": "La jambe stable",
+    "chip": "au contact, sans serrer",
+    "gait": "galop",
+    "pose": {
+     "follow": 1,
+     "heel": -12
+    },
+    "ov": [
+     "mark:calf",
+     "mark:heel"
+    ]
+   }
+  ]
+ },
+ "trot_enleve": {
+  "loop": true,
+  "engine": "lecon",
+  "scenes": [
+   {
+    "k": "hook",
+    "tag": "[excited]",
+    "text": "Au trot enlevé, tu te sens lourde ? Regarde ton bassin.",
+    "hook": [
+     "Trot enlevé :",
+     "trop lourde ?",
+     "Regarde ton bassin"
+    ],
+    "chip": "regarde sa selle 👀",
+    "gait": "trot",
+    "pose": {
+     "post": 1,
+     "postAmp": 1.8,
+     "hardLand": 1
+    },
+    "ov": [
+     "mark:seat"
+    ]
+   },
+   {
+    "k": "tease",
+    "tag": "[excited]",
+    "text": "La dernière, presque tout le monde la fait.",
+    "chip": "la dernière, presque tout le monde la fait 👀",
+    "gait": "trot",
+    "pose": {
+     "post": 1,
+     "postAmp": 1.8,
+     "hardLand": 1
+    },
+    "ov": [
+     "mark:seat"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Tu te lèves beaucoup trop haut.",
+    "n": 1,
+    "t": "Debout, trop haut",
+    "chip": "tu sors de la selle",
+    "gait": "trot",
+    "pose": {
+     "post": 1,
+     "postAmp": 1.9
+    },
+    "ov": [
+     "mark:seat"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Juste assez pour laisser passer la selle, le bassin vers l'avant.",
+    "t": "Juste assez haut",
+    "chip": "le bassin vers l’avant",
+    "gait": "trot",
+    "pose": {
+     "post": 1,
+     "postAmp": 0.8
+    },
+    "ov": [
+     "mark:seat"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Tu retombes lourdement dans la selle.",
+    "n": 2,
+    "t": "Retomber lourdement",
+    "chip": "boum, à chaque foulée",
+    "gait": "trot",
+    "pose": {
+     "post": 1,
+     "hardLand": 1.3
+    },
+    "ov": [
+     "mark:seat",
+     "mark:back"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Rassieds-toi en douceur, comme sur un œuf.",
+    "t": "Se rasseoir en douceur",
+    "chip": "comme sur un œuf",
+    "gait": "trot",
+    "pose": {
+     "post": 1
+    },
+    "ov": [
+     "mark:seat",
+     "mark:back"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Et tu t'aides des rênes pour te lever.",
+    "n": 3,
+    "t": "Se tenir aux rênes",
+    "chip": "il le sent dans sa bouche",
+    "gait": "trot",
+    "pose": {
+     "post": 1,
+     "handBounce": 1,
+     "sag": 0,
+     "headUp": -12
+    },
+    "ov": [
+     "mark:hands",
+     "mark:head"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Ce sont tes jambes et ton bassin qui te portent, pas tes mains.",
+    "t": "Les jambes te portent",
+    "chip": "les mains restent légères",
+    "gait": "trot",
+    "pose": {
+     "post": 1
+    },
+    "ov": [
+     "mark:calf",
+     "mark:hands"
+    ]
+   }
+  ]
+ },
+ "pas": {
+  "loop": true,
+  "engine": "lecon",
+  "scenes": [
+   {
+    "k": "hook",
+    "tag": "[excited]",
+    "text": "Au pas, ton cheval s'endort ? Regarde tes mains.",
+    "hook": [
+     "Au pas,",
+     "il s'endort ?",
+     "Regarde tes mains"
+    ],
+    "chip": "regarde ses rênes 👀",
+    "gait": "paslent",
+    "pose": {
+     "block": 1
+    },
+    "ov": [
+     "mark:hands",
+     "mark:rein"
+    ]
+   },
+   {
+    "k": "tease",
+    "tag": "[excited]",
+    "text": "La troisième, presque tout le monde l'oublie.",
+    "chip": "la 3ᵉ, presque tout le monde l’oublie 👀",
+    "gait": "paslent",
+    "pose": {
+     "block": 1
+    },
+    "ov": [
+     "mark:hands",
+     "mark:rein"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Tu bloques tes mains, alors que sa tête bouge.",
+    "n": 1,
+    "t": "Les mains bloquées",
+    "chip": "sa tête bouge, pas tes mains",
+    "gait": "pas",
+    "pose": {
+     "block": 1
+    },
+    "ov": [
+     "mark:hands",
+     "mark:rein"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Au pas, ta main suit le mouvement de sa tête.",
+    "t": "La main qui suit",
+    "chip": "elle va et vient avec lui",
+    "gait": "pas",
+    "pose": {
+     "handFollow": 1.3
+    },
+    "ov": [
+     "mark:hands",
+     "mark:rein"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Tu pousses avec ton bassin à chaque foulée.",
+    "n": 2,
+    "t": "Pousser avec le bassin",
+    "chip": "ça ne le fait pas avancer",
+    "gait": "pas",
+    "pose": {
+     "pump": 0.9,
+     "follow": 1.6
+    },
+    "ov": [
+     "mark:seat"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Laisse ton bassin suivre, sans pousser.",
+    "t": "Un bassin qui accompagne",
+    "chip": "souple, sans pousser",
+    "gait": "pas",
+    "pose": {
+     "follow": 0.5,
+     "handFollow": 1
+    },
+    "ov": [
+     "mark:seat"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Et tu le laisses traîner les pieds.",
+    "n": 3,
+    "t": "Un pas qui traîne",
+    "chip": "il s’endort",
+    "gait": "paslent",
+    "pose": {
+     "handFollow": 1,
+     "pill": "pas qui traîne"
+    },
+    "ov": [
+     "mark:hind"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Une petite pression de jambe dès qu'il ralentit.",
+    "t": "Une jambe qui réveille",
+    "chip": "petite pression, et tu relâches",
+    "gait": [
+     [
+      0,
+      "paslent"
+     ],
+     [
+      0.4,
+      "pas"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      {
+       "handFollow": 1
+      }
+     ],
+     [
+      0.2,
+      {
+       "handFollow": 1,
+       "squeeze": 1,
+       "pill": "pression"
+      }
+     ],
+     [
+      0.5,
+      {
+       "handFollow": 1,
+       "pill": "pas actif ✓"
+      }
+     ]
+    ],
+    "ov": [
+     "mark:calf"
+    ]
+   }
+  ]
+ },
+ "etriers": {
+  "loop": true,
+  "engine": "lecon",
+  "stirrup": true,
+  "scenes": [
+   {
+    "k": "hook",
+    "tag": "[excited]",
+    "text": "Tes étriers sont à la bonne longueur ? Regarde ta jambe.",
+    "hook": [
+     "Tes étriers,",
+     "bien réglés ?",
+     "Regarde ta jambe"
+    ],
+    "chip": "regarde son pied 👀",
+    "gait": "pas",
+    "pose": {
+     "stirLong": 1
+    },
+    "ov": [
+     "mark:heel"
+    ]
+   },
+   {
+    "k": "tease",
+    "tag": "[excited]",
+    "text": "La troisième, presque tout le monde la fait.",
+    "chip": "la 3ᵉ, presque tout le monde la fait 👀",
+    "gait": "pas",
+    "pose": {
+     "stirLong": 1
+    },
+    "ov": [
+     "mark:heel"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Trop longs : tu cherches tes étriers du bout du pied.",
+    "n": 1,
+    "t": "Des étriers trop longs",
+    "chip": "la pointe du pied plonge",
+    "gait": "pas",
+    "pose": {
+     "stirLong": 1
+    },
+    "ov": [
+     "mark:heel"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Jambe pendante, l'étrier doit arriver à ta cheville.",
+    "t": "À hauteur de cheville",
+    "chip": "jambe pendante, sans l’étrier",
+    "gait": "arret",
+    "pose": [
+     [
+      0,
+      {
+       "hang": 1,
+       "pill": "étrier = cheville"
+      }
+     ],
+     [
+      0.7,
+      {}
+     ]
+    ],
+    "ov": [
+     "mark:heel"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Trop courts : ton genou remonte, tu es perchée.",
+    "n": 2,
+    "t": "Des étriers trop courts",
+    "chip": "le genou remonte",
+    "gait": "pas",
+    "pose": {
+     "legY": -34,
+     "legX": 10,
+     "lean": 6
+    },
+    "ov": [
+     "mark:knee"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Allonge d'un ou deux trous : ta jambe redescend.",
+    "t": "Un ou deux trous de plus",
+    "chip": "la jambe redescend",
+    "gait": "pas",
+    "pose": [
+     [
+      0,
+      {
+       "legY": -34,
+       "legX": 10,
+       "lean": 6
+      }
+     ],
+     [
+      0.35,
+      {}
+     ]
+    ],
+    "ov": [
+     "mark:knee"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Et tu chausses l'étrier jusqu'au talon.",
+    "n": 3,
+    "t": "Le pied au fond",
+    "chip": "risqué en cas de chute",
+    "gait": "pas",
+    "pose": {
+     "footIn": 1
+    },
+    "ov": [
+     "mark:heel"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Pose la partie large du pied sur l'étrier, talon en bas.",
+    "t": "L’avant du pied sur l’étrier",
+    "chip": "talon en bas",
+    "gait": "pas",
+    "pose": {
+     "heel": -14
+    },
+    "ov": [
+     "mark:heel"
+    ]
+   }
+  ],
+  "loupe": true
  }
 }
