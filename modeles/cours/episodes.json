@@ -2037,5 +2037,784 @@
    }
   ],
   "loupe": true
+ },
+ "galop_accelere": {
+  "loop": true,
+  "engine": "lecon",
+  "serie": "LE COURS · SPÉCIAL GALOP",
+  "scenes": [
+   {
+    "k": "hook",
+    "tag": "[excited]",
+    "text": "Au galop, ton cheval accélère tout seul ? Regarde ton buste.",
+    "hook": [
+     "Au galop,",
+     "il accélère ?",
+     "Regarde ton buste"
+    ],
+    "chip": "regarde ses épaules 👀",
+    "gait": "galopvite",
+    "pose": {
+     "lean": 22
+    },
+    "ov": [
+     "align"
+    ]
+   },
+   {
+    "k": "tease",
+    "tag": "[excited]",
+    "text": "La troisième, presque tout le monde la fait.",
+    "chip": "la 3ᵉ, presque tout le monde la fait 👀",
+    "gait": "galopvite",
+    "pose": {
+     "lean": 22
+    },
+    "ov": [
+     "align"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Tu te penches en avant : il accélère.",
+    "n": 1,
+    "t": "Le buste en avant",
+    "chip": "tu le pousses devant",
+    "gait": "galopvite",
+    "pose": {
+     "lean": 24
+    },
+    "ov": [
+     "align"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Redresse-toi, les épaules un peu en arrière.",
+    "t": "Redresse-toi",
+    "chip": "épaules au-dessus des hanches",
+    "gait": [
+     [
+      0,
+      "galopvite"
+     ],
+     [
+      0.4,
+      "galop"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      {
+       "lean": 24
+      }
+     ],
+     [
+      0.25,
+      {
+       "lean": -3,
+       "follow": 1
+      }
+     ]
+    ],
+    "ov": [
+     "align"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Tu tires en continu sur les rênes.",
+    "n": 2,
+    "t": "Tirer en continu",
+    "chip": "il s’appuie et tire plus fort",
+    "gait": "galopvite",
+    "pose": {
+     "handX": -32,
+     "sag": 0,
+     "headUp": -14,
+     "lean": -6
+    },
+    "ov": [
+     "mark:hands",
+     "mark:head"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Des demi-arrêts : tu fermes les doigts, puis tu relâches.",
+    "t": "Des demi-arrêts",
+    "chip": "fermer, relâcher",
+    "gait": [
+     [
+      0,
+      "galopvite"
+     ],
+     [
+      0.45,
+      "galop"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      {
+       "handX": -14,
+       "sag": 2,
+       "pill": "je ferme"
+      }
+     ],
+     [
+      0.28,
+      {
+       "handX": 2,
+       "sag": 8,
+       "pill": "je relâche"
+      }
+     ],
+     [
+      0.55,
+      {
+       "handX": -14,
+       "sag": 2,
+       "pill": "je ferme"
+      }
+     ],
+     [
+      0.8,
+      {
+       "handX": 2,
+       "sag": 8,
+       "pill": "je relâche"
+      }
+     ]
+    ],
+    "ov": [
+     "mark:hands"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Et tu le laisses galoper tour après tour, en ligne droite.",
+    "n": 3,
+    "t": "Toujours en ligne droite",
+    "chip": "il prend de la vitesse",
+    "gait": "galopvite",
+    "pose": {
+     "pill": "✗ tour après tour"
+    }
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Fais des cercles : la courbe l'aide à ralentir.",
+    "t": "Des cercles pour ralentir",
+    "chip": "la courbe le régule",
+    "gait": [
+     [
+      0,
+      "galopvite"
+     ],
+     [
+      0.4,
+      "galop"
+     ]
+    ],
+    "pose": {
+     "follow": 1,
+     "pill": "✓ un cercle de 20 m"
+    }
+   }
+  ]
+ },
+ "galop_trot": {
+  "loop": true,
+  "engine": "lecon",
+  "serie": "LE COURS · SPÉCIAL GALOP",
+  "scenes": [
+   {
+    "k": "hook",
+    "tag": "[excited]",
+    "text": "Galop, trot : il s'écroule à la transition ? Regarde tes mains.",
+    "hook": [
+     "Galop → trot :",
+     "il s’écroule ?",
+     "Regarde tes mains"
+    ],
+    "chip": "regarde la transition 👀",
+    "gait": [
+     [
+      0,
+      "galop"
+     ],
+     [
+      0.5,
+      "trotvite"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      {}
+     ],
+     [
+      0.45,
+      {
+       "lean": 12,
+       "headUp": 10
+      }
+     ]
+    ],
+    "ov": [
+     "mark:head"
+    ]
+   },
+   {
+    "k": "tease",
+    "tag": "[excited]",
+    "text": "La troisième, presque tout le monde l'oublie.",
+    "chip": "la 3ᵉ, presque tout le monde l’oublie 👀",
+    "gait": "trotvite",
+    "pose": {
+     "lean": 12,
+     "headUp": 10
+    },
+    "ov": [
+     "mark:head"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Tu tires sur les rênes pour qu'il repasse au trot.",
+    "n": 1,
+    "t": "Tirer pour ralentir",
+    "chip": "il lève la tête et se creuse",
+    "gait": [
+     [
+      0,
+      "galop"
+     ],
+     [
+      0.5,
+      "trot"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      {}
+     ],
+     [
+      0.35,
+      {
+       "handX": -34,
+       "lean": -10,
+       "headUp": -16,
+       "sag": 0
+      }
+     ]
+    ],
+    "ov": [
+     "mark:hands",
+     "mark:head"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Assieds-toi profond et ferme les doigts, sans tirer.",
+    "t": "Assise, doigts fermés",
+    "chip": "ton assiette ralentit",
+    "gait": [
+     [
+      0,
+      "galop"
+     ],
+     [
+      0.5,
+      "trot"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      {}
+     ],
+     [
+      0.35,
+      {
+       "lean": -3,
+       "handX": -6,
+       "sag": 2
+      }
+     ]
+    ],
+    "ov": [
+     "mark:seat",
+     "mark:hands"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Tu le laisses tomber dans un trot qui court.",
+    "n": 2,
+    "t": "Un trot qui court",
+    "chip": "il tombe sur les épaules",
+    "gait": [
+     [
+      0,
+      "galop"
+     ],
+     [
+      0.45,
+      "trotvite"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      {}
+     ],
+     [
+      0.4,
+      {
+       "lean": 12,
+       "headUp": 10
+      }
+     ]
+    ],
+    "ov": [
+     "mark:head"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Garde ta jambe : un trot actif, mais calme.",
+    "t": "Garde ta jambe",
+    "chip": "un trot actif, mais calme",
+    "gait": [
+     [
+      0,
+      "galop"
+     ],
+     [
+      0.45,
+      "trot"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      {}
+     ],
+     [
+      0.4,
+      {
+       "squeeze": 1
+      }
+     ]
+    ],
+    "ov": [
+     "mark:calf"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Et une fois au trot, tu restes assise à rebondir.",
+    "n": 3,
+    "t": "Assise, tu rebondis",
+    "chip": "son dos se crispe",
+    "gait": [
+     [
+      0,
+      "galop"
+     ],
+     [
+      0.35,
+      "trot"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      {}
+     ],
+     [
+      0.3,
+      {
+       "stiff": 1
+      }
+     ]
+    ],
+    "ov": [
+     "mark:seat"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Reprends vite le trot enlevé.",
+    "t": "Reprends le trot enlevé",
+    "chip": "debout, assise, debout…",
+    "gait": [
+     [
+      0,
+      "galop"
+     ],
+     [
+      0.35,
+      "trot"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      {}
+     ],
+     [
+      0.3,
+      {
+       "post": 1
+      }
+     ]
+    ],
+    "ov": [
+     "mark:seat"
+    ]
+   }
+  ]
+ },
+ "galop_exterieur": {
+  "loop": true,
+  "engine": "lecon",
+  "serie": "LE COURS · SPÉCIAL GALOP",
+  "outdoor": true,
+  "scenes": [
+   {
+    "k": "hook",
+    "tag": "[excited]",
+    "text": "En balade, ton cheval s'excite au galop ? Regarde ta position.",
+    "hook": [
+     "En balade,",
+     "il s’excite ?",
+     "Regarde ta position"
+    ],
+    "chip": "regarde sa selle 👀",
+    "gait": "galopvite",
+    "pose": {
+     "stiff": 0.6
+    },
+    "ov": [
+     "mark:seat"
+    ]
+   },
+   {
+    "k": "tease",
+    "tag": "[excited]",
+    "text": "La troisième, presque tout le monde la fait.",
+    "chip": "la 3ᵉ, presque tout le monde la fait 👀",
+    "gait": "galopvite",
+    "pose": {
+     "stiff": 0.6
+    },
+    "ov": [
+     "mark:seat"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Tu restes assise au fond de la selle.",
+    "n": 1,
+    "t": "Au fond de la selle",
+    "chip": "tu le pousses sans le vouloir",
+    "gait": "galopvite",
+    "pose": {
+     "lean": -4
+    },
+    "ov": [
+     "mark:seat"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Lève-toi en équilibre sur tes étriers : la position de galop.",
+    "t": "En équilibre",
+    "chip": "les fesses au-dessus de la selle",
+    "gait": "galop",
+    "pose": [
+     [
+      0,
+      {}
+     ],
+     [
+      0.2,
+      {
+       "seatUp": 30,
+       "seatFwd": 20,
+       "lean": 26,
+       "handX": 14,
+       "handY": 10
+      }
+     ]
+    ],
+    "ov": [
+     "mark:seat"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Tes rênes sont trop longues pour le reprendre.",
+    "n": 2,
+    "t": "Des rênes trop longues",
+    "chip": "aucun moyen de le reprendre",
+    "gait": "galopvite",
+    "pose": {
+     "seatUp": 30,
+     "seatFwd": 20,
+     "lean": 26,
+     "handX": 14,
+     "handY": 10,
+     "sag": 42
+    },
+    "ov": [
+     "mark:rein"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Raccourcis-les avant de partir au galop.",
+    "t": "Raccourcis avant de partir",
+    "chip": "contact léger, mais présent",
+    "gait": "galop",
+    "pose": {
+     "seatUp": 30,
+     "seatFwd": 20,
+     "lean": 26,
+     "handX": 14,
+     "handY": 10,
+     "sag": 4
+    },
+    "ov": [
+     "mark:rein"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Et tu pars au galop toujours au même endroit.",
+    "n": 3,
+    "t": "Toujours au même endroit",
+    "chip": "il anticipe et s’excite",
+    "gait": "galopvite",
+    "pose": {
+     "seatUp": 30,
+     "seatFwd": 20,
+     "lean": 26,
+     "handX": 14,
+     "handY": 10,
+     "headUp": -12,
+     "pill": "✗ toujours ce chemin"
+    },
+    "ov": [
+     "mark:head"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Change d'endroit, et repasse souvent au pas.",
+    "t": "Change d’endroit",
+    "chip": "il ne peut plus anticiper",
+    "gait": [
+     [
+      0,
+      "galop"
+     ],
+     [
+      0.45,
+      "pas"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      {
+       "seatUp": 30,
+       "seatFwd": 20,
+       "lean": 26,
+       "handX": 14,
+       "handY": 10,
+       "pill": "✓ un autre chemin"
+      }
+     ],
+     [
+      0.42,
+      {
+       "pill": "✓ et on repasse au pas",
+       "handFollow": 1
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "renes_galop": {
+  "loop": true,
+  "engine": "lecon",
+  "serie": "LE COURS · SPÉCIAL GALOP",
+  "scenes": [
+   {
+    "k": "hook",
+    "tag": "[excited]",
+    "text": "Au galop, tes rênes sont bien réglées ? Regarde tes mains.",
+    "hook": [
+     "Au galop,",
+     "tes rênes ?",
+     "Regarde tes mains"
+    ],
+    "chip": "regarde ses rênes 👀",
+    "gait": "galop",
+    "pose": {
+     "sag": 44
+    },
+    "ov": [
+     "mark:rein"
+    ]
+   },
+   {
+    "k": "tease",
+    "tag": "[excited]",
+    "text": "La troisième, presque tout le monde la fait.",
+    "chip": "la 3ᵉ, presque tout le monde la fait 👀",
+    "gait": "galop",
+    "pose": {
+     "sag": 44
+    },
+    "ov": [
+     "mark:rein"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Tes rênes flottent : tu n'as plus de contact.",
+    "n": 1,
+    "t": "Des rênes qui flottent",
+    "chip": "plus aucun contact",
+    "gait": "galop",
+    "pose": {
+     "sag": 46
+    },
+    "ov": [
+     "mark:rein"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Raccourcis-les : un contact léger, à chaque foulée.",
+    "t": "Un contact léger",
+    "chip": "à chaque foulée",
+    "gait": "galop",
+    "pose": {
+     "sag": 3,
+     "handFollow": 1,
+     "follow": 1
+    },
+    "ov": [
+     "mark:rein"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Tes mains restent collées sur son garrot.",
+    "n": 2,
+    "t": "Les mains sur le garrot",
+    "chip": "elles bloquent sa tête",
+    "gait": "galop",
+    "pose": {
+     "block": 1,
+     "handY": 18,
+     "handX": -12
+    },
+    "ov": [
+     "mark:hands",
+     "mark:rein"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Elles suivent son encolure, d'avant en arrière.",
+    "t": "Des mains qui suivent",
+    "chip": "d’avant en arrière",
+    "gait": "galop",
+    "pose": {
+     "handFollow": 1.2,
+     "follow": 1
+    },
+    "ov": [
+     "mark:hands"
+    ]
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Et tu remontes les mains quand il accélère.",
+    "n": 3,
+    "t": "Les mains qui remontent",
+    "chip": "il lève la tête",
+    "gait": "galopvite",
+    "pose": {
+     "handY": -40,
+     "headUp": -14,
+     "sag": 0
+    },
+    "ov": [
+     "mark:hands",
+     "mark:head"
+    ]
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Garde-les basses et fixes : c'est ton assiette qui ralentit.",
+    "t": "Basses et fixes",
+    "chip": "ton assiette ralentit",
+    "gait": [
+     [
+      0,
+      "galopvite"
+     ],
+     [
+      0.4,
+      "galop"
+     ]
+    ],
+    "pose": {
+     "handFollow": 1,
+     "lean": -3,
+     "follow": 1
+    },
+    "ov": [
+     "mark:hands",
+     "mark:seat"
+    ]
+   }
+  ]
  }
 }

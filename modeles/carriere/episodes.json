@@ -258,5 +258,111 @@
     "tag": "[warmly]"
    }
   ]
+ },
+ "detente2": {
+  "loop": true,
+  "next": null,
+  "serie": "EN CARRIÈRE",
+  "scenes": [
+   {
+    "k": "hook",
+    "tag": "[excited]",
+    "text": "Ta détente, tu la fais toujours sur la piste ? Regarde ses traces."
+   },
+   {
+    "k": "tease",
+    "tag": "[excited]",
+    "text": "La troisième erreur, presque tout le monde la fait."
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Tu restes sur la piste, en ligne droite.",
+    "n": 1
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Fais des courbes : un cercle de vingt mètres en A, puis en C.",
+    "n": 1
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Tu raccourcis les rênes dès le début.",
+    "n": 2
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Commence au pas, rênes longues : il s'étire.",
+    "n": 2
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Et tu tournes toujours à la même main.",
+    "n": 3
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Change de main souvent, pour l'assouplir des deux côtés.",
+    "n": 3
+   }
+  ]
+ },
+ "cession_trot": {
+  "loop": true,
+  "next": null,
+  "serie": "EN CARRIÈRE",
+  "scenes": [
+   {
+    "k": "hook",
+    "tag": "[excited]",
+    "text": "Ta cession à la jambe au trot, il se tord ? Regarde sa trace."
+   },
+   {
+    "k": "tease",
+    "tag": "[excited]",
+    "text": "La troisième erreur, presque tout le monde la fait."
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Il avance, mais ne se décale pas.",
+    "n": 1
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Ta jambe pousse, un peu en arrière de la sangle.",
+    "n": 1
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Sa croupe passe devant ses épaules.",
+    "n": 2
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Les épaules d'abord : il reste presque parallèle à la piste.",
+    "n": 2
+   },
+   {
+    "k": "err",
+    "tag": "[serious]",
+    "text": "Tu tires sur la rêne : il tourne au lieu de se décaler.",
+    "n": 3
+   },
+   {
+    "k": "fix",
+    "tag": "[warmly]",
+    "text": "Garde l'encolure presque droite, avec un léger pli.",
+    "n": 3
+   }
+  ]
  }
 }

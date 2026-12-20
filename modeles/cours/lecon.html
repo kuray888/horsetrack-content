@@ -32,6 +32,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family
 #cap .tape{position:absolute;left:50%;top:-26px;width:190px;height:50px;margin-left:-95px;background:rgba(244,200,80,.85);transform:rotate(2deg)}
 #cap span{color:#cdc4b6;padding:0 6px;border-radius:10px}
 #cap span.p{color:var(--navy)} #cap span.c{color:#fff;background:var(--red)}
+#serie{right:44px;top:44px;padding:8px 18px;border-radius:30px;background:#231B6B;color:#fff;font:800 26px Inter;letter-spacing:1px}
 #stamp{right:56px;top:470px;width:124px;height:124px;border-radius:50%;color:#fff;font:900 76px/124px Inter;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.12)}
 #post{top:1316px}#post div{font-size:42px;padding:10px 36px}
 </style></head><body>
@@ -39,6 +40,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family
 <svg class="abs" id="stage" viewBox="0 0 1080 1920"></svg>
 <div class="abs" id="chip"></div>
 <div class="abs" id="stamp"></div>
+<div class="abs" id="serie"></div>
 <div class="abs" id="hook"><div class="l1"></div><div class="l2"></div><div class="l3"></div></div>
 <div class="abs" id="tag"></div>
 <div class="abs" id="title"></div>
@@ -67,7 +69,7 @@ function sceneAt(t){let i=0;for(let k=0;k<SC.length;k++)if(t>=SC[k].start)i=k;re
 const kfs=v=>Array.isArray(v)?v:[[0,v]];
 const SEG=[],PK=[];
 SC.forEach(s=>{const d=s.end-s.start;kfs(s.gait||'pas').forEach(([f,g])=>SEG.push([s.start+f*d,g]));kfs(s.pose||{}).forEach(([f,p])=>PK.push([s.start+f*d,p]))});
-const DEF={lean:0,legX:0,legY:0,heel:0,handX:0,handY:0,handBounce:0,sag:6,headUp:0,hindBack:0,post:0,stiff:0,follow:0,kick:0,squeeze:0,postAmp:1,hardLand:0,handFollow:0,block:0,pump:0,swing:0,stirLong:0,hang:0,footIn:0};
+const DEF={lean:0,legX:0,legY:0,heel:0,handX:0,handY:0,handBounce:0,sag:6,headUp:0,hindBack:0,post:0,stiff:0,follow:0,kick:0,squeeze:0,postAmp:1,hardLand:0,handFollow:0,block:0,pump:0,swing:0,stirLong:0,hang:0,footIn:0,seatUp:0,seatFwd:0};
 function idxAt(L,t){let i=0;for(let k=0;k<L.length;k++)if(t>=L[k][0])i=k;return i}
 function poseAt(t){const i=idxAt(PK,t),c=PK[i][1],p=i?PK[i-1][1]:c,w=io(P(t,PK[i][0],0.4)),o={};
  for(const k in DEF)o[k]=lerp(k in p?p[k]:DEF[k],k in c?c[k]:DEF[k],w);o.pill=c.pill||null;return o}
@@ -80,6 +82,7 @@ const G={
  trotvite:{T:0.6,d:0.42,A:70,H:58,off:{AG:0,PD:0,AD:0.5,PG:0.5},tr:1,bob:(p)=>-11*Math.cos(4*PI*(p-0.1)),nod:(p)=>1.5*Math.sin(4*PI*p)},
  // reculer : 2 temps en diagonale, le cheval va vers l'arrière (amplitude négative)
  recul:{T:1.4,d:0.55,A:-30,H:26,off:{AG:0,PD:0,AD:0.5,PG:0.5},bob:(p)=>2*Math.sin(4*PI*p),nod:(p)=>1*Math.sin(4*PI*p)},
+ galopvite:{T:0.52,d:0.34,A:76,H:62,off:{PG:0,PD:0.2,AG:0.2,AD:0.4},bob:(p)=>-12*Math.cos(2*PI*(p-0.55)),nod:(p)=>5.5*Math.sin(2*PI*(p-0.15))},
  paslent:{T:1.75,d:0.64,A:42,H:18,off:{PG:0,AG:0.25,PD:0.5,AD:0.75},bob:(p)=>2.5*Math.sin(4*PI*p),nod:(p)=>2.5*Math.sin(4*PI*p+0.6)},
  arret:{T:1,d:1,A:0,H:0,off:{PG:0,PD:0,AG:0,AD:0},bob:()=>0,nod:()=>0}};
 const GROUND=255, S=1.12*(CFG.zoom||1), HX=CFG.hx||470, HY=1233.6-GROUND*S;   // zoom optionnel par épisode (étriers)
@@ -199,7 +202,7 @@ function render(t){
  const sit=(1-p.post)*trot*Math.max(0,-bob)*0.25;
  const jolt=p.stiff*trot*26*Math.pow(Math.max(0,Math.sin(2*PI*(ph-0.15))),2);
  const sway=p.follow*mv*Math.sin(2*PI*(gg.tr?ph:phG));
- const seat=[12+r*16+sway*3,-112-r*40+sit-jolt+land*12];
+ const seat=[12+r*16+sway*3+p.seatFwd,-112-r*40+sit-jolt+land*12-p.seatUp];
  const lean=p.lean+sway*3+p.pump*mv*10*Math.sin(2*PI*phG)-land*6, la=Math.atan2(14,112)+lean*PI/180;
  const sh=[seat[0]+113*Math.sin(la)+r*14,seat[1]-113*Math.cos(la)];
  const kp=p.kick*Math.pow(Math.max(0,Math.sin(2*PI*tt/0.62)),6);
@@ -250,5 +253,12 @@ function render(t){
  let ch=s.chunks[0];for(const c of s.chunks)if(t>=c[0].s-0.05)ch=c;if(loopTail)ch=SC[0].chunks[0];
  if(ch)ch.forEach(w=>{const sp=document.createElement('span');sp.textContent=w.w;sp.className=loopTail?'':(t>=w.e?'p':t>=w.s-0.03?'c':'');cap.appendChild(sp)});
 }
+// badge de série + décor « balade » (arbres, pas de lisse)
+if(CFG.serie)$('#serie').textContent=CFG.serie;else $('#serie').style.display='none';
+const trees=[];if(CFG.outdoor){fence.style.display='none';const tg=el('g',{});svg.insertBefore(tg,sand);
+ for(let i=0;i<6;i++){const g=el('g',{},tg);el('rect',{x:-10,y:-40,width:20,height:150,fill:'#7a5233'},g);
+  el('circle',{cx:0,cy:-90,r:80+(i%3)*14,fill:i%2?'#8fbf6a':'#7fb35c'},g);el('circle',{cx:-50,cy:-50,r:55,fill:i%2?'#7fb35c':'#8fbf6a'},g);trees.push(g)}}
+const _render=render;
+render=function(t){_render(t);if(trees.length){const lt2=CFG.loop&&t>END-0.2?0:t;const gx2=groundX(lt2);trees.forEach((g,k)=>{const x=((k*260+60)-gx2*0.6)%1560;g.setAttribute('transform',`translate(${x<-150?x+1560:x},1060)`)})}};
 window.render=render;render(0);
 </script></body></html>

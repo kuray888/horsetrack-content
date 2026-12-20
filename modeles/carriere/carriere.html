@@ -25,6 +25,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family
 #cap .tape{position:absolute;left:50%;top:-26px;width:190px;height:50px;margin-left:-95px;background:rgba(244,200,80,.85);transform:rotate(2deg)}
 #cap span{color:#cdc4b6;padding:0 6px;border-radius:10px}
 #cap span.p{color:var(--navy)} #cap span.c{color:#fff;background:var(--red)}
+#serie{right:44px;top:44px;padding:8px 18px;border-radius:30px;background:#231B6B;color:#fff;font:800 26px Inter;letter-spacing:1px}
 #stamp{right:52px;top:1290px;padding:6px 26px;border:7px solid;border-radius:14px;font:900 52px Inter;letter-spacing:3px;background:#fffdf8;transform-origin:50% 50%}
 #next{left:0;width:1080px;top:1660px;display:flex;justify-content:center}
 #next div{background:var(--navy);color:#fff;font:800 46px Inter;padding:22px 40px;border-radius:60px;box-shadow:0 8px 0 rgba(0,0,0,.12)}
@@ -38,6 +39,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family
 <div class="abs" id="title"></div>
 <div class="abs" id="cap"><i class="tape"></i></div>
 <div class="abs" id="stamp"></div>
+<div class="abs" id="serie"></div>
 <div class="abs" id="next"><div></div></div>
 <script>
 const EP=new URLSearchParams(location.search).get('ep')||'cercle';
@@ -57,6 +59,8 @@ const cat=(...a)=>a.reduce((o,s)=>o.concat(o.length?s.slice(1):s),[]);
 const PI=Math.PI;
 function serp(xs,amps){let o=[];for(let k=0;k<3;k++){const x0=xs[k],x1=xs[k+1],w=(x1-x0)/2,cx=x0+w,s=k%2?1:-1,A=amps[k],yc=10+s*Math.max(0,A-w),r=Math.min(w,A);
   const seg=cat(line([x0,10],[x0,yc]),arc(cx,yc,w,PI,s<0?2*PI:0,null).map(p=>[p[0],yc+(p[1]-yc)*(r/w)]),line([x1,yc],[x1,10]));o=o.length?cat(o,seg):seg}return o}
+// tour de piste (sens horaire à l'écran = main droite), départ près de K
+const piste=()=>cat(line([2.5,0.5],[37.5,0.5]),arc(37.5,2.5,2,-PI/2,0),line([39.5,2.5],[39.5,17.5]),arc(37.5,17.5,2,0,PI/2),line([37.5,19.5],[2.5,19.5]),arc(2.5,17.5,2,PI/2,PI),line([0.5,17.5],[0.5,2.5]),arc(2.5,2.5,2,PI,3*PI/2));
 const circle=(r,turns,rEnd)=>arc(10,10,r,PI,PI+2*PI*(turns||1),rEnd?(u=>r+(rEnd-r)*u):null);
 
 // ---------- épisodes : chaque scène = titre, étiquette, tracé, allure, décor ----------
@@ -97,6 +101,24 @@ galop:{hook:['Ton cheval','trotte trop vite ?','Regarde ses traces'],
     e3:{t:'3 foulées et fini',c:'3 foulées, puis trot',p:'trk',g:[[0,36,'trot'],[36,45.5,'galop',1],[45.5,99,'trot']]},
     f3:{t:'Garde ta jambe',c:'le galop continue',p:'trk',g:[[0,36,'trot'],[36,99,'galop']],eye:'ahead'}},
  hookp:'trk',hookg:[[0,99,'acc']],pre:0.3,icon:[0.4,0.4]},
+detente2:{hook:['Ta détente,','toujours la piste ?','Regarde ses traces'],
+ piste:piste,
+ s:{e1:{t:'Que la piste',c:'toujours tout droit, sur la piste',p:'piste'},
+    f1:{t:'Des courbes',c:'un cercle de 20 m en A, puis en C',p:()=>cat(arc(10,10,9.5,-PI/2,3*PI/2),line([10,0.5],[30,0.5]),arc(30,10,9.5,-PI/2,3*PI/2))},
+    e2:{t:'Rênes courtes tout de suite',c:'il ne peut pas s’étirer',p:'piste',g:[[0,999,'pasC']]},
+    f2:{t:'Rênes longues d’abord',c:'il s’étire, puis tu raccourcis',p:'piste',g:[[0,48,'pasL'],[48,999,'trot']]},
+    e3:{t:'Toujours la même main',c:'toujours à main droite',p:()=>cat(piste(),piste())},
+    f3:{t:'Change de main souvent',c:'une diagonale, puis l’autre main',p:()=>cat(line([2.5,0.5],[6,0.5]),line([6,0.5],[34,19.5]),line([34,19.5],[37.5,19.5]),arc(37.5,17.5,2,PI/2,0),line([39.5,17.5],[39.5,2.5]),arc(37.5,2.5,2,0,-PI/2),line([37.5,0.5],[3,0.5]))}},
+ hookp:'piste',pre:0,icon:[20,10]},
+cession_trot:{hook:['Ta cession,','il se tord ?','Regarde sa trace'],
+ dg:()=>line([4,10],[36,1.2]),
+ s:{e1:{t:'Il ne se décale pas',c:'il file tout droit',p:()=>line([4,10],[36,10]),g:[[0,999,'trot']]},
+    f1:{t:'Ta jambe pousse',c:'un peu en arrière de la sangle',p:'dg',g:[[0,999,'trot']],head:0},
+    e2:{t:'La croupe devant',c:'ses hanches passent devant',p:'dg',g:[[0,999,'trot']],head:22},
+    f2:{t:'Les épaules d’abord',c:'presque parallèle à la piste',p:'dg',g:[[0,999,'trot']],head:-7},
+    e3:{t:'Il tourne au lieu de se décaler',c:'tu tires sur la rêne',p:()=>cat(bez([4,10],[13,10],[15,1.2],[24,1.2]),line([24,1.2],[36,1.2])),g:[[0,999,'trot']]},
+    f3:{t:'Un léger pli seulement',c:'l’encolure presque droite',p:'dg',g:[[0,999,'trot']],head:-5}},
+ hookp:'dg',hookHead:22,hookg:[[0,999,'trot']],pre:0,icon:[39.6,19.6]},
 barre:{hook:['Ton cheval','arrive de travers ?','Regarde ses traces'],
  court:()=>cat(line([30,0.5],[13,0.5]),bez([13,0.5],[8,1],[10,9],[22,10.8]),line([22,10.8],[31,12.5])),
  ok:()=>cat(line([30,0.5],[3,0.5]),arc(3,3,2.5,-PI/2,-PI),line([0.5,3],[0.5,7]),bez([0.5,7],[0.5,10],[3,10]),line([3,10],[36,10])),
@@ -179,8 +201,8 @@ function build(i){const s=SC[i];prints.innerHTML='';deco.innerHTML='';fx.innerHT
   [3,2,1].forEach((n,k)=>{const d0=sp-1.5-(2-k)*3.2;const p=at(s.pts,s.L,d0);const t=el('text',{x:p.x,y:p.y-1.0,'text-anchor':'middle','font-size':1.4,'font-weight':800,'font-style':'italic',fill:'#2E9E5B',opacity:0},deco);t.textContent=n;s.cntEl.push([t,p,d0])})}
  if(g.g&&g.g.some(x=>x[3])){const gal=s.steps.filter(x=>x.g&&x.lead!==undefined&&x.s<46);gal.slice(0,3).forEach((st,k)=>{const p=at(s.pts,s.L,st.s);const t=el('text',{x:p.x,y:p.y-1.0,'text-anchor':'middle','font-size':1.7,'font-weight':900,'font-style':'italic',fill:'#E5533D',opacity:0},deco);t.textContent=k+1;s.cntEl.push([t,p,st.s])})}
  // étiquettes d'allure
- s.gaitEl=[];if(g.g){g.g.forEach(r=>{if(r[0]>=s.L[s.L.length-1])return;const p=at(s.pts,s.L,r[0]+2.2);const lab={trot:'trot',galop:'galop',acc:'trot de plus en plus vite'}[r[2]];
-  const t=el('text',{x:p.x>30?p.x-0.9:p.x,y:p.y-1.1,'text-anchor':p.x>30?'end':'start','font-size':1.45,'font-weight':900,fill:r[2]==='galop'?(s.k==='fix'?'#2E9E5B':'#E5533D'):'#231B6B',opacity:0},deco);t.textContent=lab;s.gaitEl.push([t,r[0]])})}
+ s.gaitEl=[];if(g.g){g.g.forEach(r=>{if(r[0]>=s.L[s.L.length-1])return;const p=at(s.pts,s.L,r[0]+2.2);const lab={trot:'trot',galop:'galop',acc:'trot de plus en plus vite',pasL:'pas, rênes longues',pasC:'rênes courtes dès le début'}[r[2]];
+  const t=el('text',{x:p.x>30?p.x-0.9:(p.y<3?p.x+1.2:p.x),y:p.y<3?p.y+2.6:p.y-1.1,'text-anchor':p.x>30?'end':'start','font-size':1.45,'font-weight':900,fill:r[2]==='galop'?(s.k==='fix'?'#2E9E5B':'#E5533D'):'#231B6B',opacity:0},deco);t.textContent=lab;s.gaitEl.push([t,r[0]])})}
  s.eyeEl=null;if(g.eye){s.eyeEl=el('line',{stroke:'#231B6B','stroke-width':0.2,'stroke-dasharray':'0.5 0.4','marker-end':''},deco)}
  if(g.push)s.pushEl=[0,1,2,3].map(k=>{const a=k*PI/2+PI/4,x=10+Math.cos(a)*9.5,y=10+Math.sin(a)*9.5;const gg=el('g',{opacity:0},deco);
   el('line',{x1:x-Math.cos(a)*2.2,y1:y-Math.sin(a)*2.2,x2:x-Math.cos(a)*0.6,y2:y-Math.sin(a)*0.6,stroke:'#2E9E5B','stroke-width':0.3},gg);
@@ -220,7 +242,7 @@ function render(t){
  s.dots.forEach((d,k)=>d.setAttribute('opacity',s.steps[k].s<=dist?1:0));
  const HOOKV=16; // accroche : le cheval avance (16 m/s) et boucle sur son tracé, traces déjà toutes visibles
  const hd=isHook?(loopTail?0:(t*HOOKV)%total):dist;
- const hp=at(s.pts,s.L,hd);horseG.setAttribute('transform',`translate(${hp.x},${hp.y}) rotate(${hp.ang*180/PI})`);
+ const hp=at(s.pts,s.L,hd);const hdg=(s.g&&s.g.head!==undefined)?s.g.head:(isHook&&GEO.hookHead!==undefined)?GEO.hookHead:hp.ang*180/PI;horseG.setAttribute('transform',`translate(${hp.x},${hp.y}) rotate(${hdg})`);
  (s.ptsEl||[]).forEach(c=>{const p=[+c.getAttribute('cx'),+c.getAttribute('cy')];const near=Math.hypot(p[0]-hp.x,p[1]-hp.y)<2.5;
   c.setAttribute('r',near?1.3:0.9);c.setAttribute('fill',near?'rgba(46,158,91,.35)':'none')});
  (s.crossEl||[]).forEach(c=>c.setAttribute('opacity',P(lt,0.3,0.3)));
@@ -244,5 +266,6 @@ function render(t){
  // annonce de l'épisode suivant (dernière phrase seulement, aucune seconde en plus)
  const nx=$('#next');if(CFG.next&&i===SC.length-1&&!loopTail){nx.firstChild.textContent='Demain : '+CFG.next+' →';nx.style.display='flex';const a=oB(P(t,s.start+0.3,0.4));nx.style.transform=`translateY(${(1-a)*80}px)`;nx.style.opacity=P(t,s.start+0.3,0.2)}else nx.style.display='none';
 }
+if(CFG.serie)$('#serie').textContent=CFG.serie;else $('#serie').style.display='none';
 window.render=render;render(0);
 </script></body></html>
